@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Santa Barbara Zoo · Interactive map preview by Map2follow</title>
+<meta name="theme-color" content="#0a1b20">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+    <div><b>Santa Barbara Zoo</b><small>Interactive map · live preview</small></div></div>
+  <button class="listbtn" id="listbtn" aria-controls="list" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>All places</span></button>
+</header>
+<nav class="chips" aria-label="Map layers">
+  <button class="chip on" data-layer="animal" aria-pressed="true"><i class="dot animal"></i>Animals</button>
+  <button class="chip on" data-layer="area" aria-pressed="true"><i class="dot area"></i>Areas &amp; rides</button>
+  <button class="chip on" data-layer="svc" aria-pressed="true"><i class="dot svc"></i>Services</button>
+  <button class="chip ev" data-layer="event" aria-pressed="false"><i class="dot event"></i>IllumaNature</button>
+</nav>
+<main id="map" aria-label="Santa Barbara Zoo map"></main>
+<div class="evbar" id="evbar" hidden>
+  <b>IllumaNature</b> · Nov 11 – Jan 10, 2027 · 5–9 PM <button id="evinfo">Details</button>
+</div>
+<section class="sheet" id="sheet" aria-live="polite" hidden>
+  <button class="close" id="close" aria-label="Close">×</button>
+  <div id="sheetbody"></div>
+</section>
+<aside class="list" id="list" hidden>
+  <div class="listhead"><input id="q" type="search" placeholder="Search animals, food, restrooms…" aria-label="Search"><button class="close" id="listclose" aria-label="Close list">×</button></div>
+  <div id="listbody"></div>
+</aside>
+<footer class="foot">Preview by <b>Map2follow</b> for review by Santa Barbara Zoo · Map artwork © Santa Barbara Zoo · Not an official Zoo page</footer>
+<script src="vendor/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

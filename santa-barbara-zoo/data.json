@@ -1,0 +1,579 @@
+{
+ "places": [
+  {
+   "id": "entrance",
+   "cat": "area",
+   "t": "Entrance / Exit",
+   "sub": "Admissions and Member Services",
+   "d": [
+    "Open daily 9:30 AM\u20135 PM, last entry 4:00 PM (fall/winter hours).",
+    "Closes early at 3:30 PM on Christmas Eve, Christmas and some special events like IllumaNature."
+   ],
+   "svc": [
+    "First Aid",
+    "Sensory Backpack Checkout"
+   ],
+   "xy": [
+    6185,
+    4839
+   ]
+  },
+  {
+   "id": "gift",
+   "cat": "area",
+   "t": "Gift Store",
+   "sub": "Near the entrance",
+   "d": [
+    "An exotic emporium of toys, books and unique souvenirs.",
+    "Stroller, wagon and wheelchair rentals are available here."
+   ],
+   "svc": [
+    "Gift Shop",
+    "First Aid",
+    "Wheelchair, stroller and ECV rental"
+   ],
+   "xy": [
+    4574,
+    4650
+   ]
+  },
+  {
+   "id": "ridley",
+   "cat": "area",
+   "t": "Ridley-Tree House Restaurant",
+   "sub": "Main restaurant",
+   "d": [
+    "Grilled items, sandwiches, salads, beverages and other tasty delights.",
+    "Relax in the garden courtyard while you eat. Beer and wine available."
+   ],
+   "svc": [
+    "Dining",
+    "First Aid"
+   ],
+   "xy": [
+    5406,
+    3947
+   ]
+  },
+  {
+   "id": "discovery",
+   "cat": "area",
+   "t": "Discovery Pavilion",
+   "sub": "Animal kitchen \u00b7 Gallery \u00b7 Classrooms",
+   "d": [
+    "Watch the animal kitchen in action through a viewing window.",
+    "Check out the latest art gallery exhibit."
+   ],
+   "svc": [
+    "Restrooms",
+    "Water Fountain"
+   ],
+   "xy": [
+    4272,
+    3992
+   ]
+  },
+  {
+   "id": "train1",
+   "cat": "area",
+   "t": "Zoo Train",
+   "sub": "Rides around the Zoo",
+   "d": [
+    "Two C.P. Huntington trains circle the perimeter of the Zoo.",
+    "Tickets online in advance or at the train station. Operation times may vary due to weather."
+   ],
+   "xy": [
+    6275,
+    2434
+   ]
+  },
+  {
+   "id": "walkabout",
+   "cat": "area",
+   "t": "Australian Walkabout",
+   "sub": "Walk-through habitat",
+   "d": [
+    "See kangaroos, emus and wallabies up close as you share the habitat with them.",
+    "Open daily 10 AM\u20134 PM, last entry 3:45 PM. Free with Zoo admission."
+   ],
+   "xy": [
+    3160,
+    2684
+   ]
+  },
+  {
+   "id": "wings",
+   "cat": "area",
+   "t": "Wings of Asia",
+   "sub": "Walk-through aviary",
+   "d": [
+    "Immerse yourself in birds from across the Asian continent in this lush walk-through aviary."
+   ],
+   "xy": [
+    1875,
+    3493
+   ]
+  },
+  {
+   "id": "rainforest",
+   "cat": "area",
+   "t": "Rainforest Passage",
+   "sub": "Amphibians & reptiles",
+   "d": [
+    "Visit a variety of amphibians and reptiles from warm and wet climates."
+   ],
+   "xy": [
+    3720,
+    2933
+   ]
+  },
+  {
+   "id": "barnyard",
+   "cat": "area",
+   "t": "Barnyard",
+   "sub": "Mini goats",
+   "d": [
+    "Get up close to the mini goats with a free goat brushing experience (hours vary)."
+   ],
+   "xy": [
+    2873,
+    1550
+   ]
+  },
+  {
+   "id": "gorilla",
+   "cat": "animal",
+   "t": "Western Lowland Gorilla",
+   "xy": [
+    2797,
+    529
+   ]
+  },
+  {
+   "id": "condor",
+   "cat": "animal",
+   "t": "California Condor",
+   "xy": [
+    1754,
+    945
+   ]
+  },
+  {
+   "id": "islandfox",
+   "cat": "animal",
+   "t": "Island Fox",
+   "xy": [
+    1724,
+    1437
+   ]
+  },
+  {
+   "id": "meerkat",
+   "cat": "animal",
+   "t": "Slender-Tailed Meerkat",
+   "xy": [
+    4272,
+    514
+   ]
+  },
+  {
+   "id": "giraffe",
+   "cat": "animal",
+   "t": "Masai Giraffe",
+   "d": [
+    "Giraffe feeding: hand feed the giraffes at the Giraffe Deck. $8 per person, $5 for SB Zoo Members; tickets at the Zoo on the day of your visit.",
+    "The deck typically opens at 10:30 AM and closes at 2:00 PM in fall/winter. Check at the deck for the day\u2019s schedule."
+   ],
+   "xy": [
+    5103,
+    544
+   ]
+  },
+  {
+   "id": "lion",
+   "cat": "animal",
+   "t": "African Lion",
+   "xy": [
+    6026,
+    741
+   ]
+  },
+  {
+   "id": "gibbon",
+   "cat": "animal",
+   "t": "White-Handed Gibbon",
+   "xy": [
+    1285,
+    2737
+   ]
+  },
+  {
+   "id": "amur",
+   "cat": "animal",
+   "t": "Amur Leopard",
+   "xy": [
+    968,
+    3304
+   ]
+  },
+  {
+   "id": "snow",
+   "cat": "animal",
+   "t": "Snow Leopard",
+   "xy": [
+    1928,
+    4083
+   ]
+  },
+  {
+   "id": "alligator",
+   "cat": "animal",
+   "t": "Chinese Alligator",
+   "xy": [
+    2457,
+    3100
+   ]
+  },
+  {
+   "id": "cockatoo",
+   "cat": "animal",
+   "t": "Sulphur-Crested Cockatoo",
+   "xy": [
+    2404,
+    2858
+   ]
+  },
+  {
+   "id": "kookaburra",
+   "cat": "animal",
+   "t": "Laughing Kookaburra",
+   "xy": [
+    2692,
+    2888
+   ]
+  },
+  {
+   "id": "kangaroo",
+   "cat": "animal",
+   "t": "Western Grey Kangaroo",
+   "sub": "Australian Walkabout",
+   "xy": [
+    2971,
+    2457
+   ]
+  },
+  {
+   "id": "wallaby",
+   "cat": "animal",
+   "t": "Bennett\u2019s Wallaby",
+   "sub": "Australian Walkabout",
+   "xy": [
+    3024,
+    2858
+   ]
+  },
+  {
+   "id": "flamingo",
+   "cat": "animal",
+   "t": "Chilean Flamingo",
+   "xy": [
+    3160,
+    3100
+   ]
+  },
+  {
+   "id": "redpanda",
+   "cat": "animal",
+   "t": "Red Panda",
+   "xy": [
+    2813,
+    3538
+   ]
+  },
+  {
+   "id": "penguin",
+   "cat": "animal",
+   "t": "Humboldt Penguin",
+   "xy": [
+    3879,
+    2608
+   ]
+  },
+  {
+   "id": "otter",
+   "cat": "animal",
+   "t": "Asian Small-Clawed Otter",
+   "xy": [
+    5050,
+    3516
+   ]
+  },
+  {
+   "id": "eagle",
+   "cat": "animal",
+   "t": "Bald Eagle",
+   "xy": [
+    2344,
+    1058
+   ]
+  },
+  {
+   "id": "tortoise",
+   "cat": "animal",
+   "t": "Tortoise",
+   "xy": [
+    2457,
+    1346
+   ]
+  },
+  {
+   "id": "fennec",
+   "cat": "animal",
+   "t": "Fennec Fox",
+   "xy": [
+    5769,
+    968
+   ]
+  },
+  {
+   "id": "hornbill",
+   "cat": "animal",
+   "t": "Hornbill",
+   "xy": [
+    1709,
+    3138
+   ]
+  },
+  {
+   "id": "axolotl",
+   "cat": "animal",
+   "t": "Axolotl",
+   "sub": "Rainforest Passage",
+   "xy": [
+    3417,
+    2850
+   ]
+  },
+  {
+   "id": "saki",
+   "cat": "animal",
+   "t": "White-Faced Saki",
+   "xy": [
+    4204,
+    2495
+   ]
+  },
+  {
+   "id": "toucan",
+   "cat": "animal",
+   "t": "Toucan",
+   "xy": [
+    4627,
+    2268
+   ]
+  },
+  {
+   "id": "frog",
+   "cat": "animal",
+   "t": "Poison Dart Frog",
+   "xy": [
+    4650,
+    2858
+   ]
+  },
+  {
+   "id": "swan",
+   "cat": "animal",
+   "t": "Black Swan",
+   "xy": [
+    5784,
+    4559
+   ]
+  },
+  {
+   "id": "s_top",
+   "cat": "svc",
+   "t": "Dining \u00b7 Restrooms \u00b7 Water Fountain",
+   "svc": [
+    "Dining",
+    "Restrooms",
+    "Water Fountain"
+   ],
+   "xy": [
+    3092,
+    896
+   ],
+   "box": [
+    2888,
+    817,
+    3296,
+    975
+   ]
+  },
+  {
+   "id": "s_left",
+   "cat": "svc",
+   "t": "Restrooms \u00b7 Water Fountain",
+   "svc": [
+    "Restrooms",
+    "Water Fountain"
+   ],
+   "xy": [
+    2200,
+    1622
+   ],
+   "box": [
+    2125,
+    1482,
+    2276,
+    1762
+   ]
+  },
+  {
+   "id": "s_kiosk",
+   "cat": "svc",
+   "t": "Dining",
+   "svc": [
+    "Dining"
+   ],
+   "xy": [
+    5580,
+    2000
+   ],
+   "box": [
+    5512,
+    1928,
+    5648,
+    2072
+   ]
+  },
+  {
+   "id": "s_right2",
+   "cat": "svc",
+   "t": "Dining",
+   "svc": [
+    "Dining"
+   ],
+   "xy": [
+    5292,
+    2193
+   ],
+   "box": [
+    5224,
+    2125,
+    5360,
+    2261
+   ]
+  },
+  {
+   "id": "s_right",
+   "cat": "svc",
+   "t": "Dining \u00b7 Gift Shop \u00b7 First Aid",
+   "svc": [
+    "Dining",
+    "Gift Shop",
+    "First Aid"
+   ],
+   "xy": [
+    5837,
+    2181
+   ],
+   "box": [
+    5633,
+    2109,
+    6041,
+    2253
+   ]
+  },
+  {
+   "id": "s_fountain",
+   "cat": "svc",
+   "t": "Water Fountain",
+   "svc": [
+    "Water Fountain"
+   ],
+   "xy": [
+    2306,
+    3742
+   ],
+   "box": [
+    2238,
+    3674,
+    2374,
+    3811
+   ]
+  },
+  {
+   "id": "info",
+   "cat": "svc",
+   "t": "Information",
+   "svc": [
+    "Information"
+   ],
+   "xy": [
+    4952,
+    4007
+   ],
+   "box": [
+    4884,
+    3939,
+    5020,
+    4075
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "ev_entry",
+   "xy": [
+    5973,
+    5292
+   ],
+   "t": "IllumaNature entry",
+   "d": [
+    "November 11 \u2013 January 10, 2027 \u00b7 5\u20139 PM. Rain or shine.",
+    "On event days the Zoo closes at 4:00 PM; the gate re-opens at 5:00 PM for the event.",
+    "Closed on Christmas Eve and Christmas Day.",
+    "General Admission $39.95 \u00b7 Children (2\u201312) $29.95. SB Zoo Members save $5."
+   ]
+  },
+  {
+   "id": "ev_train",
+   "xy": [
+    6275,
+    2434
+   ],
+   "t": "IllumaNature Express",
+   "d": [
+    "A nighttime train ride around the Zoo.",
+    "Included once in the Ultimate IllumaNature Experience: $46.95 \u00b7 Children (2\u201312) $35.95. SB Zoo Members save $6."
+   ]
+  },
+  {
+   "id": "ev_train2",
+   "xy": [
+    1058,
+    2208
+   ],
+   "t": "IllumaNature Express",
+   "d": [
+    "A nighttime train ride around the Zoo.",
+    "Included once in the Ultimate IllumaNature Experience."
+   ]
+  },
+  {
+   "id": "ev_food",
+   "xy": [
+    5217,
+    4347
+   ],
+   "t": "Food & drinks during IllumaNature",
+   "d": [
+    "The Ridley-Tree House Restaurant and concession stands throughout the Zoo have food, drinks and adult beverages.",
+    "Guests may bring their own food. Outside alcohol is prohibited."
+   ]
+  }
+ ],
+ "W": 7742,
+ "H": 5768
+}
