@@ -329,3 +329,24 @@ body[data-season=winter] #map{background:#305961}
 .post:after{display:none}
 .qrc{background:#00175c;border:2px solid #ffc43d}
 .lgi.sign b{background:#00175c;border-color:#ffc43d}
+/* round 6: photo map */
+#map{background:#33463f}
+body[data-season=winter] #map{background:#3b4c4d}
+.rhead{display:none}
+.fx .vig{background:radial-gradient(ellipse 80% 75% at 50% 48%,transparent 60%,rgba(8,18,16,.22) 100%)}
+body[data-season=summer] .fx .tint{background:radial-gradient(ellipse at 8% -10%,rgba(255,226,165,.16),rgba(255,226,165,0) 55%)}
+body[data-season=winter] .fx .mist{opacity:.22}
+@media (min-width:1100px){
+ #map,.fx{right:384px!important}
+ .routebar,.routebar[hidden]{display:block!important;position:absolute;top:0;right:0;bottom:0;left:auto;width:384px;max-width:none;border-radius:0;border:0;border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.25);overflow:auto;padding:18px 18px 24px}
+ .routebar .rhead{display:block;margin:0 0 12px}
+ .rhead h2{margin:0 0 4px;font-size:22px;letter-spacing:.2px}
+ .rhead p{margin:0;color:#9cc3bd;font-size:13px;line-height:1.4}
+ .routebar .rrow{margin-bottom:10px}
+ .routebar .near{max-height:none}
+ .tourcard{right:400px!important}
+ .bars{left:calc(50% - 192px)}
+}
+#map,body[data-season] #map{background:#2c3d36}
+body[data-season=winter] #map{background:#2c3d36}
+.steepov{opacity:.9}

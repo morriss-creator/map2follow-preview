@@ -2,29 +2,29 @@
 var CELL=7742/800;
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var T={en:{sub:'Interactive map · live preview',route:'Route',all:'All places',search:'Search animals, food, restrooms…',spring:'Spring',summer:'Summer',fall:'Fall',winter:'Winter',tour:'Highlights tour (Demo)',orig:'Original map',edit:'Edit',clear:'Clear',from:'From',to:'To',here:'I’m here',tapping:'Tap the map…',scan:'QR signposts (Demo):',avoid:'Avoid stairs & steep slopes',clearRoute:'Clear route',evdates:'Nov 11 – Jan 10, 2027 · 5–9 PM',details:'Details',
+var T={en:{whereto:'Where to?',wherehint:'Pick a destination below, tap a place on the map, or try one of the QR signposts.',sub:'Interactive map · live preview',route:'Route',all:'All places',search:'Search animals, food, restrooms…',spring:'Spring',summer:'Summer',fall:'Fall',winter:'Winter',tour:'Highlights tour (Demo)',orig:'Original map',edit:'Edit',clear:'Clear',from:'From',to:'To',here:'I’m here',tapping:'Tap the map…',scan:'QR signposts (Demo):',avoid:'Avoid stairs & steep slopes',clearRoute:'Clear route',evdates:'Nov 11 – Jan 10, 2027 · 5–9 PM',details:'Details',
  foot:'Preview by <b>Map2follow</b>, based on the Santa Barbara Zoo map · Original artwork © Santa Barbara Zoo · Not an official Zoo page',
  catAll:'All',animal:'Animals',area:'Areas & rides',svc:'Services',meet:'Meeting points (Demo)',showway:'Show the way',starthere:'Start here',share:'Share',copied:'Link copied',choose:'Choose a place…',pinned:'Pinned location',sign:'Signpost',already:'You are already here.',nopath:'No walkway found near this spot.',noroute:'No route found.',steep:'This route includes stairs or steep slopes (red dashes on the map). Tick “Avoid stairs” for a gentler route.',steepShort:'steep parts',
  startSet:'Start set. Now pick a place and tap “Show the way”.',tapnote:'Tap the map where you are',nearT:'Nearest from your start (along the paths):',go:'Go',nothing:'Nothing found.',legend:'Legend',
  nearCats:{'Restrooms':'Restrooms','Dining':'Food','Water Fountain':'Water','First Aid':'First aid','Information':'Information'},
- lg:[['steep','Stairs / steep slopes (avoid with wheelchairs, strollers or ECVs)'],['train','Zoo Train route'],['sign','QR signpost (Demo)'],['meet','Meeting point (Demo)']],
+ lg:[['steep','Stairs / steep slopes (avoid with wheelchairs, strollers or ECVs)'],['sign','QR signpost (Demo)'],['meet','Meeting point (Demo)']],
  srcMapSb:'Shown on the Zoo map · listed on sbzoo.org',srcMap:'Shown on the Zoo map',srcSvc:'Symbols from the Zoo map legend',srcArea:'Zoo map · sbzoo.org',srcEv:'Source: sbzoo.org/illumanature',srcDemo:'Demo content by Map2follow',
  subs:{animal:'Animal',area:'Area & ride',svc:'Guest services',meet:'Meeting point (Demo)'},
  tourT:'Highlights tour (Demo)',tourD:'A suggested loop past popular animals, made by Map2follow as an example. Not an official Zoo tour.',here2:'You are here',
  ev:{t:'IllumaNature',sub:'November 11 – January 10, 2027 · 5–9 PM',d:['A nighttime light experience through California’s iconic landscapes, with light displays, immersive displays and interactive installations.','Separate after-hours event: the Zoo closes at 4:00 PM on event days and re-opens the gate at 5:00 PM.','IllumaNature does not feature the Zoo’s animals, and parts of the Zoo are not accessible during the event.','Adult Night (21+): December 10, 5–9 PM.','Closed on Christmas Eve and Christmas Day.']},evsub:'IllumaNature · Nov 11 – Jan 10, 2027',
  season:{spring:['Spring','Spring/summer hours: open daily 9:30 AM–7 PM, last entry 6 PM. Giraffe deck closes at 6 PM.','sbzoo.org lists one schedule for spring/summer. No seasonal events are listed, so spring is visual only.'],summer:['Summer','Spring/summer hours: open daily 9:30 AM–7 PM, last entry 6 PM. Giraffe deck closes at 6 PM.','sbzoo.org lists one schedule for spring/summer. The lot fills early on summer days and weekends.'],fall:['Fall','Fall/winter hours: open daily 9:30 AM–5 PM, last entry 4 PM. Giraffe deck typically 10:30 AM–2 PM.','No seasonal events are listed on sbzoo.org for fall, so the fall look is visual only.'],winter:['Winter','Fall/winter hours: open daily 9:30 AM–5 PM, last entry 4 PM. Closes early at 3:30 PM on Christmas Eve and Christmas.','Winter highlight: IllumaNature, Nov 11 – Jan 10, 2027. Switch on the IllumaNature layer.']},srcSeason:'Source: sbzoo.org/visit'},
-es:{sub:'Mapa interactivo · vista previa',route:'Ruta',all:'Todos los lugares',search:'Busca animales, comida, baños…',spring:'Primavera',summer:'Verano',fall:'Otoño',winter:'Invierno',tour:'Recorrido destacado (Demo)',orig:'Mapa original',edit:'Editar',clear:'Borrar',from:'Desde',to:'Hasta',here:'Estoy aquí',tapping:'Toca el mapa…',scan:'Señales QR (Demo):',avoid:'Evitar escaleras y pendientes',clearRoute:'Borrar ruta',evdates:'11 nov – 10 ene 2027 · 17–21 h',details:'Detalles',
+es:{whereto:'¿A dónde?',wherehint:'Elige un destino abajo, toca un lugar en el mapa o prueba una de las señales QR.',sub:'Mapa interactivo · vista previa',route:'Ruta',all:'Todos los lugares',search:'Busca animales, comida, baños…',spring:'Primavera',summer:'Verano',fall:'Otoño',winter:'Invierno',tour:'Recorrido destacado (Demo)',orig:'Mapa original',edit:'Editar',clear:'Borrar',from:'Desde',to:'Hasta',here:'Estoy aquí',tapping:'Toca el mapa…',scan:'Señales QR (Demo):',avoid:'Evitar escaleras y pendientes',clearRoute:'Borrar ruta',evdates:'11 nov – 10 ene 2027 · 17–21 h',details:'Detalles',
  foot:'Vista previa de <b>Map2follow</b>, basada en el mapa del Santa Barbara Zoo · Ilustración original © Santa Barbara Zoo · No es una página oficial del Zoo',
  catAll:'Todo',animal:'Animales',area:'Zonas y paseos',svc:'Servicios',meet:'Puntos de encuentro (Demo)',showway:'Mostrar el camino',starthere:'Empezar aquí',share:'Compartir',copied:'Enlace copiado',choose:'Elige un lugar…',pinned:'Ubicación marcada',sign:'Señal',already:'Ya estás aquí.',nopath:'No hay camino cerca de este punto.',noroute:'No se encontró ruta.',steep:'Esta ruta incluye escaleras o pendientes (rayas rojas en el mapa). Marca “Evitar escaleras” para una ruta más suave.',steepShort:'con pendientes',
  startSet:'Inicio marcado. Ahora elige un lugar y toca “Mostrar el camino”.',tapnote:'Toca el mapa donde estás',nearT:'Lo más cercano desde tu inicio (por los caminos):',go:'Ir',nothing:'No se encontró nada.',legend:'Leyenda',
  nearCats:{'Restrooms':'Baños','Dining':'Comida','Water Fountain':'Agua','First Aid':'Primeros auxilios','Information':'Información'},
- lg:[['steep','Escaleras / pendientes (evitar con sillas de ruedas, cochecitos o ECV)'],['train','Recorrido del tren del Zoo'],['sign','Señal QR (Demo)'],['meet','Punto de encuentro (Demo)']],
+ lg:[['steep','Escaleras / pendientes (evitar con sillas de ruedas, cochecitos o ECV)'],['sign','Señal QR (Demo)'],['meet','Punto de encuentro (Demo)']],
  srcMapSb:'En el mapa del Zoo · en sbzoo.org',srcMap:'En el mapa del Zoo',srcSvc:'Símbolos de la leyenda del mapa del Zoo',srcArea:'Mapa del Zoo · sbzoo.org',srcEv:'Fuente: sbzoo.org/illumanature',srcDemo:'Contenido de demostración de Map2follow',
  subs:{animal:'Animal',area:'Zona y paseo',svc:'Servicios',meet:'Punto de encuentro (Demo)'},
  tourT:'Recorrido destacado (Demo)',tourD:'Un circuito sugerido por animales populares, creado por Map2follow como ejemplo. No es un recorrido oficial del Zoo.',here2:'Estás aquí',
  ev:{t:'IllumaNature',sub:'11 de noviembre – 10 de enero de 2027 · 17:00–21:00',d:['Una experiencia nocturna de luces por los paisajes icónicos de California, con instalaciones luminosas, inmersivas e interactivas.','Evento aparte: los días del evento el Zoo cierra a las 16:00 y vuelve a abrir la puerta a las 17:00.','IllumaNature no muestra a los animales del Zoo y algunas zonas no son accesibles durante el evento.','Noche para adultos (21+): 10 de diciembre, 17:00–21:00.','Cerrado en Nochebuena y Navidad.']},evsub:'IllumaNature · 11 nov – 10 ene 2027',
  season:{spring:['Primavera','Horario de primavera/verano: abierto todos los días de 9:30 a 19:00, última entrada a las 18:00. La Giraffe Deck cierra a las 18:00.','sbzoo.org indica un solo horario para primavera/verano. No hay eventos de temporada, así que la primavera es solo visual.'],summer:['Verano','Horario de primavera/verano: abierto todos los días de 9:30 a 19:00, última entrada a las 18:00. La Giraffe Deck cierra a las 18:00.','sbzoo.org indica un solo horario para primavera/verano. El estacionamiento se llena pronto en verano y fines de semana.'],fall:['Otoño','Horario de otoño/invierno: abierto todos los días de 9:30 a 17:00, última entrada a las 16:00. Giraffe Deck normalmente de 10:30 a 14:00.','sbzoo.org no indica eventos de otoño, así que el otoño es solo visual.'],winter:['Invierno','Horario de otoño/invierno: abierto todos los días de 9:30 a 17:00, última entrada a las 16:00. Cierra antes, a las 15:30, en Nochebuena y Navidad.','Destacado de invierno: IllumaNature, 11 nov – 10 ene 2027. Activa la capa IllumaNature.']},srcSeason:'Fuente: sbzoo.org/visit'}};
-var lang='en';function t(k){return T[lang][k]}
+var lang='en',DESK=window.matchMedia&&matchMedia('(min-width:1100px)').matches;function t(k){return T[lang][k]}
 var ICON={
  area:'<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>',
  event:'<svg viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>',
@@ -59,11 +59,12 @@ function init(d,trk){D=d;D.places.forEach(function(p){byId[p.id]=p});
  L.control.zoom({position:'bottomright'}).addTo(map);
  var Fit=L.Control.extend({onAdd:function(){var b=L.DomUtil.create('div','leaflet-bar fitc');b.innerHTML='<a href="#" role="button" aria-label="Show whole park" title="Show whole park">⤢</a>';L.DomEvent.on(b,'click',function(e){L.DomEvent.stop(e);fitPark(true)});return b}});new Fit({position:'bottomright'}).addTo(map);
  bounds=L.latLngBounds(map.unproject([0,d.H],5),map.unproject([d.W,0],5));
- PB=L.latLngBounds(map.unproject([-768,6664],5),map.unproject([8510,-768],5));ISLB=L.latLngBounds(map.unproject([90,5760],5),map.unproject([7650,150],5));
+ PB=L.latLngBounds(map.unproject([-1104,6628],5),map.unproject([8850,-854],5));ISLB=L.latLngBounds(map.unproject([120,6300],5),map.unproject([7700,150],5));
  map.createPane('fxPane').style.zIndex=250;map.createPane('origPane').style.zIndex=350;map.createPane('trainPane').style.zIndex=390;
  map.getPane('fxPane').style.pointerEvents='none';map.getPane('trainPane').style.pointerEvents='none';
  setLook(curSeason());
- ['water-a','water-b','leaf-a','leaf-b'].forEach(function(n){L.imageOverlay('img/fx/'+n+'.webp',PB,{pane:'fxPane',interactive:false,className:'fxo '+n}).addTo(map)});
+ ['water-a','water-b'].forEach(function(n){L.imageOverlay('img/fx/'+n+'.webp',PB,{pane:'fxPane',interactive:false,className:'fxo '+n}).addTo(map)});
+ map.createPane('steepPane').style.zIndex=300;map.getPane('steepPane').style.pointerEvents='none';L.imageOverlay('img/steep.webp',bounds,{pane:'steepPane',interactive:false,className:'steepov'}).addTo(map);
  origOv=L.imageOverlay('img/sbzoo-map-2400.webp',bounds,{interactive:false,pane:'origPane'});
  map.setMaxBounds(PB);
  fitPark(false);
@@ -95,7 +96,8 @@ function init(d,trk){D=d;D.places.forEach(function(p){byId[p.id]=p});
  $('sq').oninput=renderSearch;$('sq').onfocus=renderSearch;$('sq').onkeydown=function(e){if(e.key==='Enter'){var f=$('sres').querySelector('[data-id]');if(f)f.click()}if(e.key==='Escape'){$('sres').hidden=true;$('sq').blur()}};
  document.querySelectorAll('.langs button').forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){hide();openList(false);if(picking)stopPick()}});
- setupRoute();renderCats();setLang('en',true);setSeason(curSeason(),false);trains(trk);
+ setupRoute();renderCats();setLang('en',true);setSeason(curSeason(),false);
+ if(DESK)openRoute();
  readHash();
 }
 function trains(pts){if(!pts||pts.length<3)return;var n=pts.length,cum=[0];
@@ -211,7 +213,7 @@ function setSign(id){var s=D.signs.filter(function(x){return x.id===id})[0];if(!
 function setStart(id){START={mode:'place',id:id,xy:null};if(youMarker){map.removeLayer(youMarker);youMarker=null}fillSelects();$('rmsg').textContent='';computeNear()}
 function routeTo(id){clearTour();DEST=id;openRoute();$('destsel').value=id;drawRoute()}
 function clearRouteOnly(){DEST=null;if(routeLayer){map.removeLayer(routeLayer);routeLayer=null}$('rmsg').textContent=''}
-function clearRoute(){clearRouteOnly();$('destsel').value='';if(picking)stopPick();$('routebar').hidden=true;$('routebtn').classList.remove('on');$('routebtn').setAttribute('aria-pressed',false)}
+function clearRoute(){clearRouteOnly();$('destsel').value='';if(picking)stopPick();$('routebar').hidden=!DESK;if(DESK)computeNear();$('routebtn').classList.remove('on');$('routebtn').setAttribute('aria-pressed',false)}
 function startXY(){return START.mode==='pin'?START.xy:byId[START.id].xy}
 function cellOf(xy){return [Math.max(0,Math.min(grid.w-1,Math.round(xy[0]/CELL-.5))),Math.max(0,Math.min(grid.h-1,Math.round(xy[1]/CELL-.5)))]}
 function snap(c){var w=grid.w,h=grid.h,a=grid.a,best=null,bd=1e9;if(a[c[1]*w+c[0]]>=10&&a[c[1]*w+c[0]]!==100)return c;
@@ -267,7 +269,7 @@ function computeNear(){var box=$('near');if($('routebar').hidden){return}
  var keys=Object.keys(t('nearCats')).filter(function(k){return best[k]});
  box.innerHTML='<p>'+t('nearT')+'</p>'+keys.map(function(k){var p=best[k].p;return '<div class="nrow"><span class="pin svc sm">'+(SVCICON[k]||'')+'</span><span><b>'+esc(t('nearCats')[k])+'</b> · '+esc(nm(p))+'</span><button class="mini" data-r="'+p.id+'">'+t('go')+'</button></div>'}).join('');
  box.hidden=false;box.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){routeTo(b.dataset.r)}})}
-function startTour(){clearRouteOnly();$('routebar').hidden=true;tourOn=true;$('tourbtn').classList.add('on');$('tourbtn').setAttribute('aria-pressed',true);
+function startTour(){clearRouteOnly();$('routebar').hidden=!DESK;tourOn=true;$('tourbtn').classList.add('on');$('tourbtn').setAttribute('aria-pressed',true);
  if(routeLayer){map.removeLayer(routeLayer)}var g=L.layerGroup(),all=[],ids=D.tour;
  for(var i=0;i<ids.length-1;i++){var a=byId[ids[i]].xy,b=byId[ids[i+1]].xy,r=leg(a,b,false);if(r.err)continue;var line=drawLine(g,r.pts);all=all.concat(line);stub(g,a,r.pts[0]);stub(g,r.pts[r.pts.length-1],b)}
  ids.slice(0,-1).forEach(function(id,k){L.marker(ll(byId[id].xy),{icon:divIcon('<div class="tnum">'+(k+1)+'</div>'),interactive:false,zIndexOffset:900}).addTo(g)});
