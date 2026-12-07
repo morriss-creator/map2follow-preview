@@ -346,7 +346,8 @@ body[data-season=winter] .fx .mist{opacity:.22}
  .routebar .near{max-height:none}
  .tourcard{right:400px!important}
  .bars{left:calc(50% - 192px)}
+ .sheet{right:400px!important;left:auto!important}
 }
 #map,body[data-season] #map{background:#2c3d36}
 body[data-season=winter] #map{background:#2c3d36}
-.steepov{opacity:.9}
+.steepov{opacity:.75}
