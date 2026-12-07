@@ -1,12 +1,35 @@
 (function(){
 var CELL=7742/800;
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var T={en:{sub:'Interactive map · live preview',route:'Route',all:'All places',search:'Search animals, food, restrooms…',spring:'Spring',summer:'Summer',fall:'Fall',winter:'Winter',tour:'Highlights tour (Demo)',orig:'Original map',edit:'Edit',clear:'Clear',from:'From',to:'To',here:'I’m here',tapping:'Tap the map…',scan:'QR signposts (Demo):',avoid:'Avoid stairs & steep slopes',clearRoute:'Clear route',evdates:'Nov 11 – Jan 10, 2027 · 5–9 PM',details:'Details',
+ foot:'Preview by <b>Map2follow</b>, based on the Santa Barbara Zoo map · Original artwork © Santa Barbara Zoo · Not an official Zoo page',
+ catAll:'All',animal:'Animals',area:'Areas & rides',svc:'Services',meet:'Meeting points (Demo)',showway:'Show the way',starthere:'Start here',share:'Share',copied:'Link copied',choose:'Choose a place…',pinned:'Pinned location',sign:'Signpost',already:'You are already here.',nopath:'No walkway found near this spot.',noroute:'No route found.',steep:'This route includes stairs or steep slopes (red dashes on the map). Tick “Avoid stairs” for a gentler route.',steepShort:'steep parts',
+ startSet:'Start set. Now pick a place and tap “Show the way”.',tapnote:'Tap the map where you are',nearT:'Nearest from your start (along the paths):',go:'Go',nothing:'Nothing found.',legend:'Legend',
+ nearCats:{'Restrooms':'Restrooms','Dining':'Food','Water Fountain':'Water','First Aid':'First aid','Information':'Information'},
+ lg:[['steep','Stairs / steep slopes (avoid with wheelchairs, strollers or ECVs)'],['train','Zoo Train route'],['sign','QR signpost (Demo)'],['meet','Meeting point (Demo)']],
+ srcMapSb:'Shown on the Zoo map · listed on sbzoo.org',srcMap:'Shown on the Zoo map',srcSvc:'Symbols from the Zoo map legend',srcArea:'Zoo map · sbzoo.org',srcEv:'Source: sbzoo.org/illumanature',srcDemo:'Demo content by Map2follow',
+ subs:{animal:'Animal',area:'Area & ride',svc:'Guest services',meet:'Meeting point (Demo)'},
+ tourT:'Highlights tour (Demo)',tourD:'A suggested loop past popular animals, made by Map2follow as an example. Not an official Zoo tour.',here2:'You are here',
+ ev:{t:'IllumaNature',sub:'November 11 – January 10, 2027 · 5–9 PM',d:['A nighttime light experience through California’s iconic landscapes, with light displays, immersive displays and interactive installations.','Separate after-hours event: the Zoo closes at 4:00 PM on event days and re-opens the gate at 5:00 PM.','IllumaNature does not feature the Zoo’s animals, and parts of the Zoo are not accessible during the event.','Adult Night (21+): December 10, 5–9 PM.','Closed on Christmas Eve and Christmas Day.']},evsub:'IllumaNature · Nov 11 – Jan 10, 2027',
+ season:{spring:['Spring','Spring/summer hours: open daily 9:30 AM–7 PM, last entry 6 PM. Giraffe deck closes at 6 PM.','sbzoo.org lists one schedule for spring/summer. No seasonal events are listed, so spring is visual only.'],summer:['Summer','Spring/summer hours: open daily 9:30 AM–7 PM, last entry 6 PM. Giraffe deck closes at 6 PM.','sbzoo.org lists one schedule for spring/summer. The lot fills early on summer days and weekends.'],fall:['Fall','Fall/winter hours: open daily 9:30 AM–5 PM, last entry 4 PM. Giraffe deck typically 10:30 AM–2 PM.','No seasonal events are listed on sbzoo.org for fall, so the fall look is visual only.'],winter:['Winter','Fall/winter hours: open daily 9:30 AM–5 PM, last entry 4 PM. Closes early at 3:30 PM on Christmas Eve and Christmas.','Winter highlight: IllumaNature, Nov 11 – Jan 10, 2027. Switch on the IllumaNature layer.']},srcSeason:'Source: sbzoo.org/visit'},
+es:{sub:'Mapa interactivo · vista previa',route:'Ruta',all:'Todos los lugares',search:'Busca animales, comida, baños…',spring:'Primavera',summer:'Verano',fall:'Otoño',winter:'Invierno',tour:'Recorrido destacado (Demo)',orig:'Mapa original',edit:'Editar',clear:'Borrar',from:'Desde',to:'Hasta',here:'Estoy aquí',tapping:'Toca el mapa…',scan:'Señales QR (Demo):',avoid:'Evitar escaleras y pendientes',clearRoute:'Borrar ruta',evdates:'11 nov – 10 ene 2027 · 17–21 h',details:'Detalles',
+ foot:'Vista previa de <b>Map2follow</b>, basada en el mapa del Santa Barbara Zoo · Ilustración original © Santa Barbara Zoo · No es una página oficial del Zoo',
+ catAll:'Todo',animal:'Animales',area:'Zonas y paseos',svc:'Servicios',meet:'Puntos de encuentro (Demo)',showway:'Mostrar el camino',starthere:'Empezar aquí',share:'Compartir',copied:'Enlace copiado',choose:'Elige un lugar…',pinned:'Ubicación marcada',sign:'Señal',already:'Ya estás aquí.',nopath:'No hay camino cerca de este punto.',noroute:'No se encontró ruta.',steep:'Esta ruta incluye escaleras o pendientes (rayas rojas en el mapa). Marca “Evitar escaleras” para una ruta más suave.',steepShort:'con pendientes',
+ startSet:'Inicio marcado. Ahora elige un lugar y toca “Mostrar el camino”.',tapnote:'Toca el mapa donde estás',nearT:'Lo más cercano desde tu inicio (por los caminos):',go:'Ir',nothing:'No se encontró nada.',legend:'Leyenda',
+ nearCats:{'Restrooms':'Baños','Dining':'Comida','Water Fountain':'Agua','First Aid':'Primeros auxilios','Information':'Información'},
+ lg:[['steep','Escaleras / pendientes (evitar con sillas de ruedas, cochecitos o ECV)'],['train','Recorrido del tren del Zoo'],['sign','Señal QR (Demo)'],['meet','Punto de encuentro (Demo)']],
+ srcMapSb:'En el mapa del Zoo · en sbzoo.org',srcMap:'En el mapa del Zoo',srcSvc:'Símbolos de la leyenda del mapa del Zoo',srcArea:'Mapa del Zoo · sbzoo.org',srcEv:'Fuente: sbzoo.org/illumanature',srcDemo:'Contenido de demostración de Map2follow',
+ subs:{animal:'Animal',area:'Zona y paseo',svc:'Servicios',meet:'Punto de encuentro (Demo)'},
+ tourT:'Recorrido destacado (Demo)',tourD:'Un circuito sugerido por animales populares, creado por Map2follow como ejemplo. No es un recorrido oficial del Zoo.',here2:'Estás aquí',
+ ev:{t:'IllumaNature',sub:'11 de noviembre – 10 de enero de 2027 · 17:00–21:00',d:['Una experiencia nocturna de luces por los paisajes icónicos de California, con instalaciones luminosas, inmersivas e interactivas.','Evento aparte: los días del evento el Zoo cierra a las 16:00 y vuelve a abrir la puerta a las 17:00.','IllumaNature no muestra a los animales del Zoo y algunas zonas no son accesibles durante el evento.','Noche para adultos (21+): 10 de diciembre, 17:00–21:00.','Cerrado en Nochebuena y Navidad.']},evsub:'IllumaNature · 11 nov – 10 ene 2027',
+ season:{spring:['Primavera','Horario de primavera/verano: abierto todos los días de 9:30 a 19:00, última entrada a las 18:00. La Giraffe Deck cierra a las 18:00.','sbzoo.org indica un solo horario para primavera/verano. No hay eventos de temporada, así que la primavera es solo visual.'],summer:['Verano','Horario de primavera/verano: abierto todos los días de 9:30 a 19:00, última entrada a las 18:00. La Giraffe Deck cierra a las 18:00.','sbzoo.org indica un solo horario para primavera/verano. El estacionamiento se llena pronto en verano y fines de semana.'],fall:['Otoño','Horario de otoño/invierno: abierto todos los días de 9:30 a 17:00, última entrada a las 16:00. Giraffe Deck normalmente de 10:30 a 14:00.','sbzoo.org no indica eventos de otoño, así que el otoño es solo visual.'],winter:['Invierno','Horario de otoño/invierno: abierto todos los días de 9:30 a 17:00, última entrada a las 16:00. Cierra antes, a las 15:30, en Nochebuena y Navidad.','Destacado de invierno: IllumaNature, 11 nov – 10 ene 2027. Activa la capa IllumaNature.']},srcSeason:'Fuente: sbzoo.org/visit'}};
+var lang='en';function t(k){return T[lang][k]}
 var ICON={
- animal:'<svg viewBox="0 0 24 24"><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="5.5" r="2.3"/><circle cx="14.5" cy="5.5" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/><path d="M12 11c-3 0-6.5 4.6-6.5 7.2 0 2 1.7 2.6 3.3 2.2 1.3-.3 2.1-.7 3.2-.7s1.9.4 3.2.7c1.6.4 3.3-.2 3.3-2.2C18.5 15.6 15 11 12 11z"/></svg>',
  area:'<svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>',
- svc:'<svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M10 9h4v12h-4z"/></svg>',
  event:'<svg viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg>',
- flag:'<svg viewBox="0 0 24 24"><path d="M6 2h2v20H6zM9 3h11l-3 4 3 4H9z"/></svg>'
-};
+ flag:'<svg viewBox="0 0 24 24"><path d="M6 2h2v20H6zM9 3h11l-3 4 3 4H9z"/></svg>',
+ meet:'<svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 20c0-4 3-7 6-7s6 3 6 7zM12.5 14c1-1 2.2-1.5 3.5-1.5 3 0 6 3 6 7.5h-6.5"/></svg>'};
 var SVCICON={'Dining':'<svg viewBox="0 0 24 24"><path d="M7 2v8a2 2 0 0 0 1.5 1.9V22h2V11.9A2 2 0 0 0 12 10V2h-1.3v6h-1V2H8.3v6h-1V2zM16 2c-1.7 0-3 2.4-3 6v4h2v10h2V2z"/></svg>',
 'Restrooms':'<svg viewBox="0 0 24 24"><circle cx="8" cy="4.5" r="2"/><circle cx="16" cy="4.5" r="2"/><path d="M5.5 8h5l1 7h-1.5v6h-2v-6H6zM13.5 8h5L20 14h-1.5l-.5 7h-2l-.5-7H14z"/></svg>',
 'Water Fountain':'<svg viewBox="0 0 24 24"><path d="M12 2C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-12z"/></svg>',
@@ -14,160 +37,208 @@ var SVCICON={'Dining':'<svg viewBox="0 0 24 24"><path d="M7 2v8a2 2 0 0 0 1.5 1.
 'Gift Shop':'<svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2h-2V6a1 1 0 0 0-2 0v2z"/></svg>',
 'Information':'<svg viewBox="0 0 24 24"><path d="M10.5 10h3v10h-3zM12 3.2a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8z"/></svg>'};
 var OFFICIAL={gorilla:1,condor:1,islandfox:1,meerkat:1,giraffe:1,lion:1,gibbon:1,amur:1,snow:1,alligator:1,cockatoo:1,kookaburra:1,kangaroo:1,wallaby:1,flamingo:1,redpanda:1,penguin:1,otter:1};
-var SEASON={
- spring:{t:'Spring',h:'Spring/summer hours: open daily 9:30 AM\u20137 PM, last entry 6 PM. Giraffe deck closes at 6 PM.',n:'sbzoo.org lists one schedule for spring/summer. No seasonal events are listed, so spring is visual only.'},
- summer:{t:'Summer',h:'Spring/summer hours: open daily 9:30 AM\u20137 PM, last entry 6 PM. Giraffe deck closes at 6 PM.',n:'sbzoo.org lists one schedule for spring/summer. The lot fills early on summer days and weekends.'},
- fall:{t:'Fall',h:'Fall/winter hours: open daily 9:30 AM\u20135 PM, last entry 4 PM. Giraffe deck typically 10:30 AM\u20132 PM.',n:'No seasonal events are listed on sbzoo.org for fall, so the fall look is visual only.'},
- winter:{t:'Winter',h:'Fall/winter hours: open daily 9:30 AM\u20135 PM, last entry 4 PM. Closes early at 3:30 PM on Christmas Eve and Christmas.',n:'Winter highlight: IllumaNature, Nov 11 \u2013 Jan 10, 2027. Switch on the IllumaNature layer.'}
-};
-var zsvg,map,D,layers={},markers={},sel=null,night,evLayer,grid,season=null,origOv,byId={};
-var START={mode:'place',id:'entrance',xy:null},DEST=null,routeLayer=null,picking=false,youMarker=null;
-var $=function(id){return document.getElementById(id)};
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var IMG={};
+var zsvg,map,D,bounds,layers={},markers={},sel=null,night,evLayer,signLayer,grid,season=null,origOv,byId={},cat='all',ev=false;
+var START={mode:'place',id:'entrance',xy:null},DEST=null,routeLayer=null,picking=false,youMarker=null,tourOn=false,curPop=null;
 Promise.all([fetch('data.json').then(function(r){return r.json()}),fetch('map.svg').then(function(r){return r.text()}),loadGrid()]).then(function(r){init(r[0],r[1])});
 function loadGrid(){return new Promise(function(res){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.width;c.height=im.height;var x=c.getContext('2d');x.drawImage(im,0,0);var d=x.getImageData(0,0,im.width,im.height).data,n=im.width*im.height,g=new Uint8Array(n);for(var i=0;i<n;i++)g[i]=d[i*4];grid={w:im.width,h:im.height,a:g};res()};im.src='grid.png'})}
+function nm(p){return (lang==='es'&&p.es&&p.es.t)||p.t}
+function sb(p){return (lang==='es'&&p.es&&p.es.sub)||p.sub||t('subs')[p.cat]||''}
+function ds(p){return (lang==='es'&&p.es&&p.es.d)||p.d||[]}
+function sv(s){return lang==='es'?(D.svcES[s]||s):s}
+var HASIMG={entrance:1,gift:1,ridley:1,discovery:1,train1:1,walkabout:1,wings:1,rainforest:1,barnyard:1};
+function hasImg(p){return p.cat==='animal'||HASIMG[p.id]}
+function pinHtml(p){
+ if(hasImg(p))return '<div class="pin med '+p.cat+'"><img src="img/poi/'+p.id+'.webp" alt="" loading="lazy" decoding="async"></div>';
+ if(p.cat==='svc')return '<div class="pin svc">'+(SVCICON[p.svc[0]]||'')+'</div>';
+ if(p.cat==='meet')return '<div class="pin meet">'+ICON.meet+'</div>';
+ return '<div class="pin area">'+ICON.area+'</div>'}
+function divIcon(html){return L.divIcon({className:'pinwrap',html:html,iconSize:[0,0],iconAnchor:[0,0]})}
 function init(d,svgText){D=d;D.places.forEach(function(p){byId[p.id]=p});
- map=L.map('map',{crs:L.CRS.Simple,minZoom:1,maxZoom:6,zoomSnap:.25,zoomControl:true,attributionControl:false,maxBoundsViscosity:.9,tap:true,zoomAnimation:true});
- var b=L.latLngBounds(map.unproject([0,d.H],5),map.unproject([d.W,0],5));
+ map=L.map('map',{crs:L.CRS.Simple,minZoom:1,maxZoom:5,zoomSnap:.25,zoomControl:false,attributionControl:false,maxBoundsViscosity:.9});
+ L.control.zoom({position:'bottomright'}).addTo(map);
+ var Fit=L.Control.extend({onAdd:function(){var b=L.DomUtil.create('div','leaflet-bar fitc');b.innerHTML='<a href="#" role="button" aria-label="Show whole park" title="Show whole park">⤢</a>';L.DomEvent.on(b,'click',function(e){L.DomEvent.stop(e);fitPark(true)});return b}});new Fit({position:'bottomright'}).addTo(map);
+ bounds=L.latLngBounds(map.unproject([0,d.H],5),map.unproject([d.W,0],5));
  var svg=new DOMParser().parseFromString(svgText,'image/svg+xml').documentElement;
- zsvg=document.importNode(svg,true);L.svgOverlay(zsvg,b,{interactive:false}).addTo(map);zsvg.setAttribute('data-season','');
- origOv=L.imageOverlay('img/sbzoo-map-2400.webp',b,{interactive:false,opacity:1});
- map.setMaxBounds(b.pad(.15));
- map.fitBounds(b,{padding:[4,4]});map.setMinZoom(Math.min(map.getZoom()-.5,3));
- if(innerWidth<820){var sz=map.getSize();map.setView(map.unproject([d.W*.5,d.H*.48],5),5+Math.log2(sz.y*.95/d.H),{animate:false})}
- ['animal','area','svc'].forEach(function(c){layers[c]=L.layerGroup().addTo(map)});
+ zsvg=document.importNode(svg,true);L.svgOverlay(zsvg,bounds,{interactive:false}).addTo(map);zsvg.setAttribute('data-season','');
+ origOv=L.imageOverlay('img/sbzoo-map-2400.webp',bounds,{interactive:false});
+ map.setMaxBounds(bounds.pad(.15));
+ fitPark(false);
+ ['animal','area','svc','meet'].forEach(function(c){layers[c]=L.layerGroup().addTo(map)});
  d.places.forEach(function(p){
-  var ic=L.divIcon({className:'',html:'<div class="pin '+p.cat+'">'+((p.cat==='svc'&&SVCICON[p.svc[0]])||ICON[p.cat])+'</div>',iconSize:[30,30],iconAnchor:[15,15]});
-  var m=L.marker(map.unproject(p.xy,5),{icon:ic,title:p.t,riseOnHover:true,keyboard:true}).on('click',function(){show(p,m)});
-  if(p.cat==='area')m.bindTooltip(p.t,{permanent:true,direction:'bottom',offset:[0,12],className:'lbl albl'});else if(p.cat!=='svc')m.bindTooltip(p.t,{direction:'top',offset:[0,-14],className:'lbl'});
+  var m=L.marker(map.unproject(p.xy,5),{icon:divIcon(pinHtml(p)),title:nm(p),riseOnHover:true,keyboard:true}).on('click',function(){show(p,m)});
+  m.bindTooltip(nm(p),{permanent:p.cat==='area',direction:'bottom',offset:[0,p.cat==='area'?20:16],className:p.cat==='area'?'lbl albl':'lbl'});
   m.addTo(layers[p.cat]);markers[p.id]=m;
  });
- night=L.rectangle(b.pad(.2),{stroke:false,fillColor:'#06132b',fillOpacity:.55,interactive:false});
+ signLayer=L.layerGroup().addTo(map);
+ d.signs.forEach(function(s){L.marker(map.unproject(s.xy,5),{icon:divIcon('<div class="post"><b>'+s.n+'</b></div>'),title:'QR '+s.n}).on('click',function(){setSign(s.id)}).bindTooltip(function(){return t('sign')+' '+s.n+' (Demo)'},{direction:'top',offset:[0,-22],className:'lbl'}).addTo(signLayer)});
+ night=L.rectangle(bounds.pad(.2),{stroke:false,fillColor:'#06132b',fillOpacity:.55,interactive:false});
  evLayer=L.layerGroup();
  d.events.forEach(function(e){
-  var m=L.marker(map.unproject(e.xy,5),{icon:L.divIcon({className:'',html:'<div class="pin event">'+ICON.event+'</div>',iconSize:[30,30],iconAnchor:[15,15]}),zIndexOffset:1000,title:e.t})
-   .bindTooltip(e.t,{direction:'top',offset:[0,-14],className:'lbl'}).on('click',function(){show(Object.assign({cat:'event',sub:'IllumaNature \u00b7 Nov 11 \u2013 Jan 10, 2027'},e),m)});
+  var m=L.marker(map.unproject(e.xy,5),{icon:divIcon('<div class="pin event">'+ICON.event+'</div>'),zIndexOffset:1000}).bindTooltip(function(){return nm(e)},{direction:'top',offset:[0,-16],className:'lbl'}).on('click',function(){show(Object.assign({cat:'event'},e),m)});
   m.addTo(evLayer);
  });
- document.querySelectorAll('.chip[data-layer]').forEach(function(c){c.onclick=function(){toggle(c.dataset.layer,!c.classList.contains('on'))}});
+ var zl=function(){var z=map.getZoom();var el=$('map');el.classList.toggle('zl',z>=2.6);el.classList.toggle('zhi',z>=3.4)};map.on('zoomend',zl);zl();
+ map.on('click',function(e){if(picking){setYouHere(e.latlng);return}hide();$('sres').hidden=true});
+ document.querySelectorAll('.chip[data-layer]').forEach(function(c){c.onclick=function(){toggleEv(!ev)}});
  document.querySelectorAll('.chip.sea').forEach(function(c){c.onclick=function(){setSeason(season===c.dataset.season?null:c.dataset.season)}});
  $('origbtn').onclick=function(){var on=!$('origbtn').classList.contains('on');$('origbtn').classList.toggle('on',on);$('origbtn').setAttribute('aria-pressed',on);on?origOv.addTo(map):map.removeLayer(origOv)};
- var zl=function(){$('map').classList.toggle('zl',map.getZoom()>=2.9)};map.on('zoomend',zl);zl();
- map.on('click',function(e){if(picking){setYouHere(e.latlng);return}hide()});
+ $('tourbtn').onclick=function(){tourOn?clearTour():startTour()};
  $('close').onclick=hide;
- $('evinfo').onclick=function(){show({cat:'event',t:'IllumaNature',sub:'November 11 \u2013 January 10, 2027 \u00b7 5\u20139 PM',d:['A nighttime light experience through California\u2019s iconic landscapes, with light displays, immersive displays and interactive installations.','Separate after-hours event: the Zoo closes at 4:00 PM on event days and re-opens the gate at 5:00 PM.','IllumaNature does not feature the Zoo\u2019s animals, and parts of the Zoo are not accessible during the event.','Adult Night (21+): December 10, 5\u20139 PM.','Closed on Christmas Eve and Christmas Day.']})};
+ $('evinfo').onclick=function(){var x=t('ev');show({cat:'event',t:x.t,sub:x.sub,d:x.d,_raw:1})};
  $('listbtn').onclick=function(){openList(true)};$('listclose').onclick=function(){openList(false)};
- $('q').oninput=renderList;renderList();
+ $('q').oninput=renderList;
+ $('sq').oninput=renderSearch;$('sq').onfocus=renderSearch;$('sq').onkeydown=function(e){if(e.key==='Enter'){var f=$('sres').querySelector('[data-id]');if(f)f.click()}if(e.key==='Escape'){$('sres').hidden=true;$('sq').blur()}};
+ document.querySelectorAll('.langs button').forEach(function(b){b.onclick=function(){setLang(b.dataset.l)}});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){hide();openList(false);if(picking)stopPick()}});
- setupRoute();
- var hs=location.hash;if(/illumanature/.test(hs))toggle('event',true);var mm=hs.match(/season=(spring|summer|fall|winter)/);if(mm)setSeason(mm[1]);
+ setupRoute();renderCats();setLang('en',true);
+ readHash();
 }
-function toggle(l,on){
- var c=document.querySelector('.chip[data-layer="'+l+'"]');c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);
- if(l==='event'){if(on){night.addTo(map);evLayer.addTo(map);$('evbar').hidden=false}else{map.removeLayer(night);map.removeLayer(evLayer);$('evbar').hidden=true}hide();return}
- on?layers[l].addTo(map):map.removeLayer(layers[l]);
+function fitPark(anim){var d=D;if(innerWidth<820){var sz=map.getSize();map.setView(map.unproject([d.W*.5,d.H*.48],5),5+Math.log2(sz.y*.95/d.H),{animate:anim})}else map.fitBounds(bounds,{padding:[10,10],animate:anim});if(!anim)map.setMinZoom(Math.min(map.getZoom()-.5,1.5))}
+function readHash(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var q={};h.split('&').forEach(function(kv){var a=kv.split('=');q[a[0]]=a[1]===undefined?'1':a[1]});
+ if(q.lang==='es')setLang('es');if(q.illumanature)toggleEv(true);if(q.season)setSeason(q.season);if(q.here)setSign(q.here);
+ if(q.route){var r=q.route.split(',');if(byId[r[0]])setStart(r[0]);if(byId[r[1]])routeTo(r[1])}
+ if(q.poi&&byId[q.poi]){var p=byId[q.poi];setCat('all');setTimeout(function(){show(p,markers[p.id])},300)}}
+function setLang(l,first){lang=l;document.documentElement.lang=l;document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+ document.querySelectorAll('[data-i]').forEach(function(el){var v=t(el.dataset.i);if(typeof v==='string'){if(el.dataset.i==='foot')el.innerHTML=v;else el.textContent=v}});
+ $('sq').placeholder=t('search');$('q').placeholder=t('search');
+ if(first)return;
+ D.places.forEach(function(p){var m=markers[p.id];m.setTooltipContent(nm(p))});
+ renderCats();renderList();fillSelects();if(season)setSeason(season);if(DEST)drawRoute();if(tourOn)startTour();if(curPop&&!$('sheet').hidden)show(curPop.p,curPop.m);if(!$('near').hidden)computeNear();
+ if(!$('sres').hidden)renderSearch();
 }
-function setSeason(s){
- season=s;zsvg.setAttribute('data-season',s||'');document.body.setAttribute('data-season',s||'');
+function renderCats(){var cnt=function(c){return D.places.filter(function(p){return p.cat===c}).length};
+ var h='<button class="chip catc'+(cat==='all'?' on':'')+'" data-c="all">'+t('catAll')+' <em>'+D.places.length+'</em></button>';
+ ['animal','area','svc','meet'].forEach(function(c){h+='<button class="chip catc'+(cat===c?' on':'')+'" data-c="'+c+'"><i class="dot '+c+'"></i>'+t(c)+' <em>'+cnt(c)+'</em></button>'});
+ $('cats').innerHTML=h;$('cats').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===cat);b.onclick=function(){setCat(b.dataset.c)}})}
+function setCat(c){cat=c;['animal','area','svc','meet'].forEach(function(k){(c==='all'||c===k)?layers[k].addTo(map):map.removeLayer(layers[k])});renderCats()}
+function toggleEv(on){ev=on;var c=document.querySelector('.chip[data-layer="event"]');c.classList.toggle('on',on);c.setAttribute('aria-pressed',on);
+ if(on){night.addTo(map);evLayer.addTo(map);$('evbar').hidden=false}else{map.removeLayer(night);map.removeLayer(evLayer);$('evbar').hidden=true}hide()}
+function setSeason(s){season=s;zsvg.setAttribute('data-season',s||'');document.body.setAttribute('data-season',s||'');
  document.querySelectorAll('.chip.sea').forEach(function(c){var on=c.dataset.season===s;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});
- var bar=$('seabar');if(!s){bar.hidden=true;return}
- var x=SEASON[s];bar.innerHTML='<b>'+x.t+'</b> \u00b7 '+esc(x.h)+'<small>'+esc(x.n)+' Source: sbzoo.org/visit</small>';bar.hidden=false;
-}
-function show(p,m){
- var src=p.cat==='event'?'Source: sbzoo.org/illumanature':(p.cat==='animal'?(OFFICIAL[p.id]?'Shown on the Zoo map \u00b7 listed on sbzoo.org':'Shown on the Zoo map'):(p.cat==='svc'?'Symbols from the Zoo map legend':'Zoo map \u00b7 sbzoo.org'));
- var sub=p.sub||({animal:'Animal',area:'Area & ride',svc:'Guest services'})[p.cat]||'';
- var routable=p.cat!=='event'&&p.id;
- var h='<h2>'+esc(p.t)+'</h2><p class="sub">'+esc(sub)+'</p>'+(p.d||[]).map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+
-  (p.svc&&p.svc.length?'<div class="tags">'+p.svc.map(function(s){return '<span>'+esc(s)+'</span>'}).join('')+'</div>':'')+
-  (routable?'<div class="acts"><button class="btn go" id="goHere">Show the way</button><button class="btn sec" id="startHere">Start here</button></div>':'')+
-  '<div class="src">'+src+'</div>';
+ var bar=$('seabar');if(!s){bar.hidden=true;return}var x=t('season')[s];
+ bar.innerHTML='<b>'+esc(x[0])+'</b> · '+esc(x[1])+'<small>'+esc(x[2])+' '+t('srcSeason')+'</small>';bar.hidden=false}
+function srcOf(p){if(p.cat==='event')return t('srcEv');if(p.demo)return t('srcDemo');if(p.cat==='animal')return OFFICIAL[p.id]?t('srcMapSb'):t('srcMap');if(p.cat==='svc')return t('srcSvc');return t('srcArea')}
+function show(p,m){curPop={p:p,m:m};
+ var title=p._raw?p.t:nm(p),sub=p._raw?p.sub:(p.cat==='event'?t('evsub'):sb(p)),dd=p._raw?p.d:(p.cat==='event'?((lang==='es'&&p.es&&p.es.d)||p.d):ds(p));
+ var routable=p.cat!=='event'&&p.id&&byId[p.id];
+ var img=routable&&hasImg(p)?'<img class="shimg" src="img/poi/'+p.id+'.webp" alt="">':(routable?'<div class="shico '+p.cat+'">'+(p.cat==='svc'?(SVCICON[p.svc[0]]||''):p.cat==='meet'?ICON.meet:ICON.area)+'</div>':'');
+ var h='<div class="shead">'+img+'<div><h2>'+esc(title)+'</h2><p class="sub">'+esc(sub)+'</p></div></div>'+(dd||[]).map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+
+  (p.svc&&p.svc.length?'<div class="tags">'+p.svc.map(function(s){return '<span>'+esc(sv(s))+'</span>'}).join('')+'</div>':'')+
+  (routable?'<div class="acts"><button class="btn go" id="goHere">'+t('showway')+'</button><button class="btn sec" id="startHere">'+t('starthere')+'</button><button class="btn sec" id="shareBtn">'+t('share')+'</button></div>':'')+
+  '<div class="src">'+esc(srcOf(p))+'</div>';
  $('sheetbody').innerHTML=h;document.body.classList.add('sheeton');var s=$('sheet');s.className='sheet '+p.cat;s.hidden=false;
- if(routable){$('goHere').onclick=function(){hide();routeTo(p.id)};$('startHere').onclick=function(){setStart(p.id);hide();$('routebar').hidden=false;if(DEST)drawRoute()}}
- if(sel)sel.classList.remove('sel');sel=m&&m.getElement&&m.getElement()?(m.getElement().firstChild||m.getElement()):null;if(sel&&sel.classList)sel.classList.add('sel');
- if(m){var z=Math.max(map.getZoom(),3.5);var pt=map.project(m.getLatLng?m.getLatLng():m.getBounds().getCenter(),z);if(window.innerWidth<820)pt=pt.add([0,map.getSize().y*.22]);else pt=pt.add([180,0]);map.flyTo(map.unproject(pt,z),z,{duration:.5})}
+ if(routable){$('goHere').onclick=function(){hide();routeTo(p.id)};$('startHere').onclick=function(){setStart(p.id);hide();openRoute();if(DEST)drawRoute()};$('shareBtn').onclick=function(){share(p)}}
+ if(sel)sel.classList.remove('sel');sel=m&&m.getElement&&m.getElement()?m.getElement().firstChild:null;if(sel&&sel.classList)sel.classList.add('sel');
+ if(m){var z=Math.max(map.getZoom(),3.25);var pt=map.project(m.getLatLng(),z);if(innerWidth<820)pt=pt.add([0,map.getSize().y*.2]);else pt=pt.add([180,0]);map.flyTo(map.unproject(pt,z),z,{duration:.5})}
+ if(routable)history.replaceState(null,'','#poi='+p.id+(lang==='es'?'&lang=es':''));
 }
-function hide(){$('sheet').hidden=true;document.body.classList.remove('sheeton');if(sel)sel.classList.remove('sel');sel=null}
-function openList(o){$('list').hidden=!o;$('listbtn').setAttribute('aria-expanded',o);if(o){hide();}}
+function share(p){var url=location.href.split('#')[0]+'#poi='+p.id+(lang==='es'?'&lang=es':'');
+ if(navigator.share){navigator.share({title:nm(p)+' · Santa Barbara Zoo',url:url}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast(t('copied'))},function(){toast(url)})}else toast(url)}
+function toast(m){var x=$('toast');x.textContent=m;x.hidden=false;clearTimeout(x._t);x._t=setTimeout(function(){x.hidden=true},2200)}
+function hide(){$('sheet').hidden=true;document.body.classList.remove('sheeton');if(sel)sel.classList.remove('sel');sel=null;curPop=null;if(/poi=/.test(location.hash))history.replaceState(null,'',location.pathname)}
+function openList(o){$('list').hidden=!o;$('listbtn').setAttribute('aria-expanded',o);if(o){hide();renderList()}}
+function matches(p,q){if(!q)return true;var s=(nm(p)+' '+p.t+' '+sb(p)+' '+(p.svc||[]).map(function(x){return x+' '+sv(x)}).join(' ')+(/Dining|Restaurant/.test(p.t+(p.svc||[]).join())?' food eat restaurant cafe comida':'')+(/Restrooms/.test((p.svc||[]).join())?' toilet wc bathroom baño':'')).toLowerCase();return s.indexOf(q)>-1}
+function rowHtml(p,withRoute){return '<div class="row"><button class="rmain" data-id="'+p.id+'">'+(hasImg(p)?'<img src="img/poi/'+p.id+'.webp" alt="">':p.cat==='svc'?'<span class="pin svc sm">'+(SVCICON[p.svc[0]]||'')+'</span>':p.cat==='meet'?'<span class="pin meet sm">'+ICON.meet+'</span>':'<i class="dot '+p.cat+'"></i>')+'<span><b>'+esc(nm(p))+'</b>'+(p.cat!=='animal'?'<small>'+esc(sb(p))+'</small>':'')+'</span></button>'+(withRoute?'<button class="rgo" data-r="'+p.id+'" aria-label="'+t('showway')+'">'+ICON.flag+'</button>':'')+'</div>'}
+function bindRows(root,after){root.querySelectorAll('[data-id]').forEach(function(b){b.onclick=function(){var p=byId[b.dataset.id];setCat('all');after&&after();show(p,markers[p.id])}});
+ root.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){after&&after();routeTo(b.dataset.r)}})}
+function renderSearch(){var q=$('sq').value.toLowerCase().trim(),box=$('sres');if(!q){box.hidden=true;return}
+ var it=D.places.filter(function(p){return matches(p,q)}).slice(0,8);
+ box.innerHTML=it.length?it.map(function(p){return rowHtml(p,true)}).join(''):'<p class="none">'+t('nothing')+'</p>';box.hidden=false;
+ bindRows(box,function(){box.hidden=true;$('sq').blur()})}
 function renderList(){
  var q=$('q').value.toLowerCase().trim(),out='';
- [['area','Areas & rides'],['animal','Animals'],['svc','Services']].forEach(function(g){
-  var it=D.places.filter(function(p){return p.cat===g[0]&&(!q||(p.t+' '+(p.sub||'')+' '+(p.svc||[]).join(' ')+(/Dining|Restaurant/.test(p.t+(p.svc||[]).join())?' food eat restaurant cafe':'')+(/Restrooms/.test((p.svc||[]).join())?' toilet wc bathroom':'')).toLowerCase().indexOf(q)>-1)}).sort(function(a,b){return a.t.localeCompare(b.t)});
-  if(it.length)out+='<h3>'+g[1]+'</h3>'+it.map(function(p){return '<button data-id="'+p.id+'"><i class="dot '+p.cat+'"></i>'+esc(p.t)+'</button>'}).join('');
+ [['area'],['animal'],['svc'],['meet']].forEach(function(g){
+  var it=D.places.filter(function(p){return p.cat===g[0]&&matches(p,q)}).sort(function(a,b){return nm(a).localeCompare(nm(b))});
+  if(it.length)out+='<h3>'+t(g[0])+' <em>'+it.length+'</em></h3>'+it.map(function(p){return rowHtml(p,true)}).join('');
  });
- $('listbody').innerHTML=out||'<p style="color:#9cc3bd">Nothing found.</p>';
- $('listbody').querySelectorAll('button').forEach(function(b){b.onclick=function(){var p=byId[b.dataset.id];toggle(p.cat,true);openList(false);show(p,markers[p.id])}});
-}
+ out=out||'<p class="none">'+t('nothing')+'</p>';
+ out+='<h3>'+t('legend')+'</h3><div class="legend">'+Object.keys(SVCICON).map(function(k){return '<div><span class="pin svc sm">'+SVCICON[k]+'</span>'+esc(sv(k))+'</div>'}).join('')+
+  t('lg').map(function(x){return '<div><span class="lgi '+x[0]+'">'+(x[0]==='sign'?'<b>1</b>':x[0]==='meet'?ICON.meet:'')+'</span>'+esc(x[1])+'</div>'}).join('')+'</div>';
+ $('listbody').innerHTML=out;bindRows($('listbody'),function(){openList(false)})}
 /* ---------- wayfinding ---------- */
-function label(p){return p.t+(p.cat==='svc'||(p.sub&&p.cat==='animal')?(p.sub?' \u00b7 '+p.sub:''):'')+(p.cat==='svc'&&p.id.indexOf('s_')===0?' (services)':'')}
-function setupRoute(){
- var places=D.places.filter(function(p){return p.cat!=='event'}).slice().sort(function(a,b){return (a.cat===b.cat?0:(a.cat==='area'?-1:b.cat==='area'?1:a.cat==='animal'?-1:1))||a.t.localeCompare(b.t)});
- var opts=places.map(function(p){return '<option value="'+p.id+'">'+esc(label(p))+'</option>'}).join('');
- $('startsel').innerHTML='<option value="__pin" hidden>Pinned location</option>'+opts;$('startsel').value='entrance';
- $('destsel').innerHTML='<option value="">Choose a place\u2026</option>'+opts;
- $('startsel').onchange=function(){setStart($('startsel').value);if(DEST)drawRoute()};
- $('destsel').onchange=function(){if($('destsel').value)routeTo($('destsel').value);else clearRoute()};
+function fillSelects(){var places=D.places.slice().sort(function(a,b){var o={area:0,animal:1,svc:2,meet:3};return (o[a.cat]-o[b.cat])||nm(a).localeCompare(nm(b))});
+ var opts=places.map(function(p){return '<option value="'+p.id+'">'+esc(nm(p)+(p.cat==='svc'?' · '+t('svc'):''))+'</option>'}).join('');
+ var sv_=START.mode==='pin'?'__pin':START.id;
+ $('startsel').innerHTML='<option value="__pin" hidden>'+t('pinned')+'</option>'+opts;$('startsel').value=sv_;
+ var dv=$('destsel').value;$('destsel').innerHTML='<option value="">'+t('choose')+'</option>'+opts;$('destsel').value=DEST||'';
+ $('scanchips').innerHTML=D.signs.map(function(s){return '<button class="qrc'+(START.sign===s.id?' on':'')+'" data-s="'+s.id+'" title="'+esc(s.t)+'">'+s.n+'</button>'}).join('');
+ $('scanchips').querySelectorAll('button').forEach(function(b){b.onclick=function(){setSign(b.dataset.s)}})}
+function setupRoute(){fillSelects();
+ $('startsel').onchange=function(){if($('startsel').value!=='__pin'){setStart($('startsel').value);if(DEST)drawRoute()}};
+ $('destsel').onchange=function(){if($('destsel').value)routeTo($('destsel').value);else clearRouteOnly()};
  $('hereBtn').onclick=function(){picking?stopPick():startPick()};
- $('clearRoute').onclick=clearRoute;$('rclear2').onclick=clearRoute;$('redit').onclick=function(){$('routebar').classList.remove('compact')};$('avoid').onchange=function(){if(DEST)drawRoute()};
- $('routebtn').onclick=function(){var on=$('routebar').hidden;$('routebar').hidden=!on;$('routebtn').classList.toggle('on',on);$('routebtn').setAttribute('aria-pressed',on);if(!on){clearRoute()}};
+ $('clearRoute').onclick=clearRoute;$('rclear2').onclick=clearRoute;$('redit').onclick=function(){$('routebar').classList.remove('compact')};
+ $('avoid').onchange=function(){if(DEST)drawRoute()};
+ $('routebtn').onclick=function(){$('routebar').hidden?openRoute():clearRoute()};
 }
-function startPick(){picking=true;document.body.classList.add('picking');$('hereBtn').classList.add('on');$('hereBtn').textContent='Tap the map\u2026';hide();
- var n=document.createElement('div');n.className='picknote';n.id='picknote';n.textContent='Tap the map where you are';document.querySelector('.mapwrap').appendChild(n)}
-function stopPick(){picking=false;document.body.classList.remove('picking');$('hereBtn').classList.remove('on');$('hereBtn').textContent='I\u2019m here';var n=$('picknote');if(n)n.remove()}
-function setYouHere(ll){var pt=map.project(ll,5);START={mode:'pin',id:null,xy:[pt.x,pt.y]};stopPick();$('startsel').value='__pin';
- if(youMarker)map.removeLayer(youMarker);youMarker=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="pin you"></div>',iconSize:[26,26],iconAnchor:[13,13]}),zIndexOffset:900,interactive:false}).addTo(map);
- if(DEST)drawRoute();else $('rmsg').textContent='Start set. Now pick a place and tap \u201cShow the way\u201d.'}
-function setStart(id){START={mode:'place',id:id,xy:null};if(youMarker){map.removeLayer(youMarker);youMarker=null}$('startsel').value=id;$('rmsg').textContent=''}
-function routeTo(id){DEST=id;$('routebar').hidden=false;$('routebar').classList.remove('compact');$('routebtn').classList.add('on');$('destsel').value=id;drawRoute()}
-function clearRoute(){DEST=null;if(routeLayer){map.removeLayer(routeLayer);routeLayer=null}$('destsel').value='';$('rmsg').textContent='';if(picking)stopPick();$('routebar').hidden=true;$('routebtn').classList.remove('on');$('routebtn').setAttribute('aria-pressed',false)}
+function openRoute(){$('routebar').hidden=false;$('routebar').classList.remove('compact');$('routebtn').classList.add('on');$('routebtn').setAttribute('aria-pressed',true);computeNear()}
+function startPick(){picking=true;document.body.classList.add('picking');$('hereBtn').classList.add('on');$('hereBtn').textContent=t('tapping');hide();
+ var n=document.createElement('div');n.className='picknote';n.id='picknote';n.textContent=t('tapnote');document.querySelector('.mapwrap').appendChild(n)}
+function stopPick(){picking=false;document.body.classList.remove('picking');$('hereBtn').classList.remove('on');$('hereBtn').textContent=t('here');var n=$('picknote');if(n)n.remove()}
+function youAt(ll){if(youMarker)map.removeLayer(youMarker);youMarker=L.marker(ll,{icon:divIcon('<div class="pin you"></div><div class="youlbl">'+t('here2')+'</div>'),zIndexOffset:900,interactive:false}).addTo(map)}
+function setYouHere(ll){var pt=map.project(ll,5);START={mode:'pin',id:null,xy:[pt.x,pt.y]};stopPick();fillSelects();youAt(ll);openRoute();
+ if(DEST)drawRoute();else $('rmsg').textContent=t('startSet')}
+function setSign(id){var s=D.signs.filter(function(x){return x.id===id})[0];if(!s)return;START={mode:'pin',id:null,xy:s.xy,sign:id};fillSelects();var ll=map.unproject(s.xy,5);youAt(ll);openRoute();
+ if(DEST)drawRoute();else{$('rmsg').textContent=t('startSet');map.flyTo(ll,Math.max(map.getZoom(),3.25),{duration:.5})}}
+function setStart(id){START={mode:'place',id:id,xy:null};if(youMarker){map.removeLayer(youMarker);youMarker=null}fillSelects();$('rmsg').textContent='';computeNear()}
+function routeTo(id){clearTour();DEST=id;openRoute();$('destsel').value=id;drawRoute()}
+function clearRouteOnly(){DEST=null;if(routeLayer){map.removeLayer(routeLayer);routeLayer=null}$('rmsg').textContent=''}
+function clearRoute(){clearRouteOnly();$('destsel').value='';if(picking)stopPick();$('routebar').hidden=true;$('routebtn').classList.remove('on');$('routebtn').setAttribute('aria-pressed',false)}
 function startXY(){return START.mode==='pin'?START.xy:byId[START.id].xy}
-function cellOf(xy){return [Math.max(0,Math.min(grid.w-1,Math.round(xy[0]/CELL))),Math.max(0,Math.min(grid.h-1,Math.round(xy[1]/CELL)))]}
-function snap(c){var w=grid.w,h=grid.h,a=grid.a,best=null,bd=1e9;
- if(a[c[1]*w+c[0]]>=10)return c;
- for(var r=1;r<=70;r++){for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;var x=c[0]+dx,y=c[1]+dy;if(x<0||y<0||x>=w||y>=h)continue;if(a[y*w+x]>=10){var dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=[x,y]}}}if(best&&r>Math.sqrt(bd)+1)break}
+function cellOf(xy){return [Math.max(0,Math.min(grid.w-1,Math.round(xy[0]/CELL-.5))),Math.max(0,Math.min(grid.h-1,Math.round(xy[1]/CELL-.5)))]}
+function snap(c){var w=grid.w,h=grid.h,a=grid.a,best=null,bd=1e9;if(a[c[1]*w+c[0]]>=10&&a[c[1]*w+c[0]]!==100)return c;
+ for(var r=1;r<=70;r++){for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;var x=c[0]+dx,y=c[1]+dy;if(x<0||y<0||x>=w||y>=h)continue;var v=a[y*w+x];if(v>=10&&!(v>=100&&v<110)){var dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=[x,y]}}}if(best&&r>Math.sqrt(bd)+1)break}
  return best}
 function cost(code,avoid){if(code===0)return 150;var steep=code>=100,b=steep?code-100:code,c;
- if(b===1)c=18;else if(b===2)c=40;else{var dd=b-10;c=1+2.5*Math.max(0,1-Math.min(dd,10)/10)}
- if(steep&&avoid)c+=400;return c}
-function astar(s,t,avoid){var w=grid.w,h=grid.h,a=grid.a,n=w*h,g=new Float32Array(n).fill(1e18),from=new Int32Array(n).fill(-1),closed=new Uint8Array(n);
- var heap=[],push=function(k,f){heap.push([f,k]);var i=heap.length-1;while(i>0){var p=(i-1)>>1;if(heap[p][0]<=heap[i][0])break;var x=heap[p];heap[p]=heap[i];heap[i]=x;i=p}},
- pop=function(){var top=heap[0],last=heap.pop();if(heap.length){heap[0]=last;var i=0;for(;;){var l=2*i+1,r=l+1,m=i;if(l<heap.length&&heap[l][0]<heap[m][0])m=l;if(r<heap.length&&heap[r][0]<heap[m][0])m=r;if(m===i)break;var x=heap[m];heap[m]=heap[i];heap[i]=x;i=m}}return top};
- var si=s[1]*w+s[0],ti=t[1]*w+t[0];g[si]=0;push(si,0);var tx=t[0],ty=t[1];
- var H=function(x,y){var dx=Math.abs(x-tx),dy=Math.abs(y-ty);return (Math.max(dx,dy)+.414*Math.min(dx,dy))};
- while(heap.length){var cur=pop()[1];if(closed[cur])continue;closed[cur]=1;if(cur===ti)break;var cx=cur%w,cy=(cur/w)|0;
-  for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;var x=cx+dx,y=cy+dy;if(x<0||y<0||x>=w||y>=h)continue;var k=y*w+x;if(closed[k])continue;var c=cost(a[k],avoid);if(c>=1e9)continue;
-   var ng=g[cur]+c*(dx&&dy?1.414:1);if(ng<g[k]){g[k]=ng;from[k]=cur;push(k,ng+H(x,y))}}}
- if(from[ti]<0&&si!==ti)return null;var p=[],k=ti;while(k!==-1){p.push([k%w,(k/w)|0]);k=from[k]}p.reverse();return p}
+ if(b===1)c=18;else if(b===2)c=40;else{var dd=b-10;c=1+2.5*Math.max(0,1-Math.min(dd,10)/10)}if(steep&&avoid)c+=400;return c}
+function Heap(){this.k=[];this.v=[]}
+Heap.prototype.push=function(key,val){var k=this.k,v=this.v,i=k.length;k.push(key);v.push(val);while(i>0){var p=(i-1)>>1;if(v[p]<=v[i])break;var tk=k[p];k[p]=k[i];k[i]=tk;var tv=v[p];v[p]=v[i];v[i]=tv;i=p}};
+Heap.prototype.pop=function(){var k=this.k,v=this.v,top=k[0],lk=k.pop(),lv=v.pop();if(k.length){k[0]=lk;v[0]=lv;var i=0,n=k.length;for(;;){var l=2*i+1,r=l+1,m=i;if(l<n&&v[l]<v[m])m=l;if(r<n&&v[r]<v[m])m=r;if(m===i)break;var tk=k[m];k[m]=k[i];k[i]=tk;var tv=v[m];v[m]=v[i];v[i]=tv;i=m}}return top};
+function search(s,t_,avoid){var w=grid.w,h=grid.h,a=grid.a,n=w*h,g=new Float32Array(n).fill(1e30),from=new Int32Array(n).fill(-1),closed=new Uint8Array(n),hp=new Heap();
+ var si=s[1]*w+s[0],ti=t_?t_[1]*w+t_[0]:-1;g[si]=0;hp.push(si,0);var tx=t_?t_[0]:0,ty=t_?t_[1]:0;
+ while(hp.k.length){var cur=hp.pop();if(closed[cur])continue;closed[cur]=1;if(cur===ti)break;var cx=cur%w,cy=(cur/w)|0;
+  for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;var x=cx+dx,y=cy+dy;if(x<0||y<0||x>=w||y>=h)continue;var k=y*w+x;if(closed[k])continue;
+   var ng=g[cur]+cost(a[k],avoid)*(dx&&dy?1.414:1);if(ng<g[k]){g[k]=ng;from[k]=cur;var hh=0;if(t_){var ddx=Math.abs(x-tx),ddy=Math.abs(y-ty);hh=Math.max(ddx,ddy)+.414*Math.min(ddx,ddy)}hp.push(k,ng+hh)}}}
+ return {g:g,from:from,w:w}}
+function astar(s,t_,avoid){var r=search(s,t_,avoid),w=r.w,ti=t_[1]*w+t_[0],si=s[1]*w+s[0];if(r.from[ti]<0&&si!==ti)return null;var p=[],k=ti;while(k!==-1){p.push([k%w,(k/w)|0]);k=r.from[k]}p.reverse();return p}
 function smooth(pts,it){for(var q=0;q<it;q++){var o=[pts[0]];for(var i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1];o.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]])}o.push(pts[pts.length-1]);pts=o}return pts}
 function avg(pts,k){var o=[];for(var i=0;i<pts.length;i++){var sx=0,sy=0,c=0;for(var j=Math.max(0,i-k);j<=Math.min(pts.length-1,i+k);j++){sx+=pts[j][0];sy+=pts[j][1];c++}o.push([sx/c,sy/c])}o[0]=pts[0];o[o.length-1]=pts[pts.length-1];return o}
-function drawRoute(){
- if(routeLayer){map.removeLayer(routeLayer);routeLayer=null}
- var msg=$('rmsg');msg.textContent='';
- if(!DEST||!byId[DEST])return;
- var sxy=startXY(),dxy=byId[DEST].xy;
- if(START.mode==='place'&&START.id===DEST){msg.textContent='You are already here.';return}
- var sc=snap(cellOf(sxy)),tc=snap(cellOf(dxy)),avoid=$('avoid').checked;
- if(!sc||!tc){msg.textContent='No walkway found near this spot.';return}
- var p=astar(sc,tc,avoid);if(!p){msg.textContent='No route found.';return}
- var steepUsed=p.some(function(c){return grid.a[c[1]*grid.w+c[0]]>=100});
- var pts=p.map(function(c){return [(c[0]+.5)*CELL,(c[1]+.5)*CELL]});
- pts=smooth(avg(pts,3),2);
- var ll=function(q){return map.unproject(q,5)};
- var g=L.layerGroup();
- var line=pts.map(ll);
+function leg(sxy,dxy,avoid){var sc=snap(cellOf(sxy)),tc=snap(cellOf(dxy));if(!sc||!tc)return {err:'nopath'};var p=astar(sc,tc,avoid);if(!p)return {err:'noroute'};
+ var steep=p.some(function(c){var v=grid.a[c[1]*grid.w+c[0]];return v>=100});var pts=p.map(function(c){return [(c[0]+.5)*CELL,(c[1]+.5)*CELL]});return {pts:smooth(avg(pts,3),2),steep:steep}}
+function ll(q){return map.unproject(q,5)}
+function drawLine(g,pts){var line=pts.map(ll);
  L.polyline(line,{color:'#fff',weight:11,opacity:.95,lineCap:'round',lineJoin:'round',interactive:false}).addTo(g);
- L.polyline(line,{color:'#ff5a3c',weight:6.5,opacity:1,lineCap:'round',lineJoin:'round',interactive:false}).addTo(g);
- L.polyline(line,{color:'#fff',weight:2,opacity:.9,dashArray:'1 12',lineCap:'round',className:'route-main',interactive:false}).addTo(g);
- var sFirst=pts[0],sLast=pts[pts.length-1];
- var leg=function(a,b){if(Math.hypot(a[0]-b[0],a[1]-b[1])>8)L.polyline([ll(a),ll(b)],{color:'#ff5a3c',weight:3,dashArray:'2 7',opacity:.95,interactive:false}).addTo(g)};
- leg(sxy,sFirst);leg(sLast,dxy);
- L.marker(ll(sxy),{icon:L.divIcon({className:'',html:'<div class="pin start"></div>',iconSize:[26,26],iconAnchor:[13,13]}),interactive:false,zIndexOffset:800}).addTo(g);
- L.marker(ll(dxy),{icon:L.divIcon({className:'',html:'<div class="pin dest">'+ICON.flag+'</div>',iconSize:[34,34],iconAnchor:[17,17]}),interactive:false,zIndexOffset:850}).addTo(g);
+ L.polyline(line,{color:'#ff5a3c',weight:6.5,lineCap:'round',lineJoin:'round',interactive:false}).addTo(g);
+ L.polyline(line,{color:'#fff',weight:2,opacity:.9,dashArray:'1 12',lineCap:'round',className:'route-main',interactive:false}).addTo(g);return line}
+function stub(g,a,b){if(Math.hypot(a[0]-b[0],a[1]-b[1])>14)L.polyline([ll(a),ll(b)],{color:'#ff5a3c',weight:3,dashArray:'2 6',opacity:.95,interactive:false}).addTo(g)}
+function drawRoute(){if(routeLayer){map.removeLayer(routeLayer);routeLayer=null}var msg=$('rmsg');msg.textContent='';if(!DEST||!byId[DEST])return;
+ var sxy=startXY(),dxy=byId[DEST].xy;if(START.mode==='place'&&START.id===DEST){msg.textContent=t('already');return}
+ var r=leg(sxy,dxy,$('avoid').checked);if(r.err){msg.textContent=t(r.err);return}
+ var g=L.layerGroup(),line=drawLine(g,r.pts);stub(g,sxy,r.pts[0]);stub(g,r.pts[r.pts.length-1],dxy);
+ L.marker(ll(sxy),{icon:divIcon('<div class="pin start"></div>'),interactive:false,zIndexOffset:800}).addTo(g);
+ L.marker(ll(dxy),{icon:divIcon('<div class="pin dest">'+ICON.flag+'</div>'),interactive:false,zIndexOffset:850}).addTo(g);
  g.addTo(map);routeLayer=g;
- if(innerWidth<820){$('rsumt').textContent=(START.mode==='pin'?'Pinned location':byId[START.id].t)+' \u2192 '+byId[DEST].t+(steepUsed?' \u00b7 steep parts':'');$('routebar').classList.add('compact')}else $('routebar').classList.remove('compact');
+ if(innerWidth<820){$('rsumt').textContent=(START.mode==='pin'?(START.sign?t('sign')+' '+START.sign.slice(1):t('pinned')):nm(byId[START.id]))+' → '+nm(byId[DEST])+(r.steep?' · '+t('steepShort'):'');$('routebar').classList.add('compact')}else $('routebar').classList.remove('compact');
  var bb=L.latLngBounds(line.concat([ll(sxy),ll(dxy)]));
- var padB=innerWidth<820?[30,Math.round(innerHeight*.2)+130]:[60,60];
- map.flyToBounds(bb,{paddingTopLeft:[24,(innerWidth<820?$('routebar').offsetHeight+24:60)],paddingBottomRight:[24,40],duration:.7,maxZoom:4.5});
- msg.style.color=steepUsed?'#ffc27a':'#ffb3a3';
- msg.textContent=steepUsed?'This route includes stairs or steep slopes (red dashes on the map). Tick \u201cAvoid stairs\u201d for a gentler route.':'';
+ map.flyToBounds(bb,{paddingTopLeft:[24,(innerWidth<820?$('routebar').offsetHeight+24:60)],paddingBottomRight:[60,60],duration:.7,maxZoom:4.25});
+ msg.style.color='#ffc27a';msg.textContent=r.steep?t('steep'):'';
+ history.replaceState(null,'','#route='+(START.mode==='place'?START.id:'entrance')+','+DEST+(lang==='es'?'&lang=es':''));
 }
+function computeNear(){var box=$('near');if($('routebar').hidden){return}
+ var sc=snap(cellOf(startXY()));if(!sc){box.hidden=true;return}
+ var r=search(sc,null,$('avoid').checked),best={};
+ D.places.forEach(function(p){(p.svc||[]).forEach(function(s){if(!t('nearCats')[s])return;var c=snap(cellOf(p.xy));if(!c)return;var v=r.g[c[1]*r.w+c[0]];if(!best[s]||v<best[s].v)best[s]={v:v,p:p}})});
+ var keys=Object.keys(t('nearCats')).filter(function(k){return best[k]});
+ box.innerHTML='<p>'+t('nearT')+'</p>'+keys.map(function(k){var p=best[k].p;return '<div class="nrow"><span class="pin svc sm">'+(SVCICON[k]||'')+'</span><span><b>'+esc(t('nearCats')[k])+'</b> · '+esc(nm(p))+'</span><button class="mini" data-r="'+p.id+'">'+t('go')+'</button></div>'}).join('');
+ box.hidden=false;box.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){routeTo(b.dataset.r)}})}
+function startTour(){clearRouteOnly();$('routebar').hidden=true;tourOn=true;$('tourbtn').classList.add('on');$('tourbtn').setAttribute('aria-pressed',true);
+ if(routeLayer){map.removeLayer(routeLayer)}var g=L.layerGroup(),all=[],ids=D.tour;
+ for(var i=0;i<ids.length-1;i++){var a=byId[ids[i]].xy,b=byId[ids[i+1]].xy,r=leg(a,b,false);if(r.err)continue;var line=drawLine(g,r.pts);all=all.concat(line);stub(g,a,r.pts[0]);stub(g,r.pts[r.pts.length-1],b)}
+ ids.slice(0,-1).forEach(function(id,k){L.marker(ll(byId[id].xy),{icon:divIcon('<div class="tnum">'+(k+1)+'</div>'),interactive:false,zIndexOffset:900}).addTo(g)});
+ g.addTo(map);routeLayer=g;
+ $('tourcard').innerHTML='<button class="close" id="tclose" aria-label="Close">×</button><b>'+t('tourT')+'</b><p>'+t('tourD')+'</p><ol>'+ids.slice(0,-1).map(function(id){return '<li><button data-id="'+id+'">'+esc(nm(byId[id]))+'</button></li>'}).join('')+'</ol>';
+ $('tourcard').hidden=false;$('tclose').onclick=clearTour;bindRows($('tourcard'));
+ map.flyToBounds(L.latLngBounds(all),{paddingTopLeft:[20,innerWidth<820?20:60],paddingBottomRight:[20,innerWidth<820?200:60],duration:.7})}
+function clearTour(){if(!tourOn)return;tourOn=false;$('tourbtn').classList.remove('on');$('tourbtn').setAttribute('aria-pressed',false);$('tourcard').hidden=true;if(routeLayer){map.removeLayer(routeLayer);routeLayer=null}}
 })();

@@ -6,7 +6,7 @@
    "t": "Entrance / Exit",
    "sub": "Admissions and Member Services",
    "d": [
-    "Open daily 9:30 AM\u20135 PM, last entry 4:00 PM (fall/winter hours).",
+    "Open daily 9:30 AM–5 PM, last entry 4:00 PM (fall/winter hours).",
     "Closes early at 3:30 PM on Christmas Eve, Christmas and some special events like IllumaNature."
    ],
    "svc": [
@@ -16,7 +16,15 @@
    "xy": [
     6185,
     4839
-   ]
+   ],
+   "es": {
+    "t": "Entrada / Salida",
+    "sub": "Taquilla y servicios para miembros",
+    "d": [
+     "Abierto todos los días de 9:30 a 17:00, última entrada a las 16:00 (horario de otoño/invierno).",
+     "Cierra antes, a las 15:30, en Nochebuena, Navidad y algunos eventos especiales como IllumaNature."
+    ]
+   }
   },
   {
    "id": "gift",
@@ -35,7 +43,15 @@
    "xy": [
     4574,
     4650
-   ]
+   ],
+   "es": {
+    "t": "Tienda de regalos",
+    "sub": "Cerca de la entrada",
+    "d": [
+     "Juguetes, libros y recuerdos únicos.",
+     "Aquí se alquilan cochecitos, carritos y sillas de ruedas."
+    ]
+   }
   },
   {
    "id": "ridley",
@@ -53,13 +69,21 @@
    "xy": [
     5406,
     3947
-   ]
+   ],
+   "es": {
+    "t": "Ridley-Tree House Restaurant",
+    "sub": "Restaurante principal",
+    "d": [
+     "Platos a la parrilla, sándwiches, ensaladas, bebidas y más.",
+     "Relájate en el patio ajardinado mientras comes. Hay cerveza y vino."
+    ]
+   }
   },
   {
    "id": "discovery",
    "cat": "area",
    "t": "Discovery Pavilion",
-   "sub": "Animal kitchen \u00b7 Gallery \u00b7 Classrooms",
+   "sub": "Animal kitchen · Gallery · Classrooms",
    "d": [
     "Watch the animal kitchen in action through a viewing window.",
     "Check out the latest art gallery exhibit."
@@ -71,7 +95,15 @@
    "xy": [
     4272,
     3992
-   ]
+   ],
+   "es": {
+    "t": "Discovery Pavilion",
+    "sub": "Cocina de animales · Galería · Aulas",
+    "d": [
+     "Mira la cocina de los animales en acción a través de una ventana.",
+     "Visita la exposición actual de la galería de arte."
+    ]
+   }
   },
   {
    "id": "train1",
@@ -85,7 +117,15 @@
    "xy": [
     6275,
     2434
-   ]
+   ],
+   "es": {
+    "t": "Tren del Zoo",
+    "sub": "Paseos alrededor del Zoo",
+    "d": [
+     "Dos trenes C.P. Huntington recorren el perímetro del Zoo.",
+     "Boletos en línea o en la estación del tren. El horario puede variar según el clima."
+    ]
+   }
   },
   {
    "id": "walkabout",
@@ -94,12 +134,20 @@
    "sub": "Walk-through habitat",
    "d": [
     "See kangaroos, emus and wallabies up close as you share the habitat with them.",
-    "Open daily 10 AM\u20134 PM, last entry 3:45 PM. Free with Zoo admission."
+    "Open daily 10 AM–4 PM, last entry 3:45 PM. Free with Zoo admission."
    ],
    "xy": [
     3160,
     2684
-   ]
+   ],
+   "es": {
+    "t": "Australian Walkabout",
+    "sub": "Hábitat para recorrer a pie",
+    "d": [
+     "Ve canguros, emúes y ualabíes de cerca compartiendo su hábitat.",
+     "Abierto todos los días de 10:00 a 16:00, última entrada a las 15:45. Gratis con la entrada al Zoo."
+    ]
+   }
   },
   {
    "id": "wings",
@@ -112,7 +160,14 @@
    "xy": [
     1875,
     3493
-   ]
+   ],
+   "es": {
+    "t": "Wings of Asia",
+    "sub": "Aviario para recorrer a pie",
+    "d": [
+     "Sumérgete entre aves de todo el continente asiático en este frondoso aviario."
+    ]
+   }
   },
   {
    "id": "rainforest",
@@ -125,7 +180,14 @@
    "xy": [
     3720,
     2933
-   ]
+   ],
+   "es": {
+    "t": "Rainforest Passage",
+    "sub": "Anfibios y reptiles",
+    "d": [
+     "Conoce anfibios y reptiles de climas cálidos y húmedos."
+    ]
+   }
   },
   {
    "id": "barnyard",
@@ -138,7 +200,14 @@
    "xy": [
     2873,
     1550
-   ]
+   ],
+   "es": {
+    "t": "Barnyard",
+    "sub": "Cabras enanas",
+    "d": [
+     "Acércate a las cabras enanas y cepíllalas gratis (el horario varía)."
+    ]
+   }
   },
   {
    "id": "gorilla",
@@ -147,7 +216,10 @@
    "xy": [
     2797,
     529
-   ]
+   ],
+   "es": {
+    "t": "Gorila occidental de llanura"
+   }
   },
   {
    "id": "condor",
@@ -156,7 +228,10 @@
    "xy": [
     1754,
     945
-   ]
+   ],
+   "es": {
+    "t": "Cóndor de California"
+   }
   },
   {
    "id": "islandfox",
@@ -165,7 +240,10 @@
    "xy": [
     1724,
     1437
-   ]
+   ],
+   "es": {
+    "t": "Zorro isleño"
+   }
   },
   {
    "id": "meerkat",
@@ -174,7 +252,10 @@
    "xy": [
     4272,
     514
-   ]
+   ],
+   "es": {
+    "t": "Suricata"
+   }
   },
   {
    "id": "giraffe",
@@ -182,12 +263,19 @@
    "t": "Masai Giraffe",
    "d": [
     "Giraffe feeding: hand feed the giraffes at the Giraffe Deck. $8 per person, $5 for SB Zoo Members; tickets at the Zoo on the day of your visit.",
-    "The deck typically opens at 10:30 AM and closes at 2:00 PM in fall/winter. Check at the deck for the day\u2019s schedule."
+    "The deck typically opens at 10:30 AM and closes at 2:00 PM in fall/winter. Check at the deck for the day’s schedule."
    ],
    "xy": [
     5103,
     544
-   ]
+   ],
+   "es": {
+    "t": "Jirafa masái",
+    "d": [
+     "Alimentación de jirafas: dales de comer en la Giraffe Deck. 8 $ por persona, 5 $ para miembros; boletos en el Zoo el día de tu visita.",
+     "La plataforma suele abrir a las 10:30 y cerrar a las 14:00 en otoño/invierno. Consulta el horario del día en la plataforma."
+    ]
+   }
   },
   {
    "id": "lion",
@@ -196,7 +284,10 @@
    "xy": [
     6026,
     741
-   ]
+   ],
+   "es": {
+    "t": "León africano"
+   }
   },
   {
    "id": "gibbon",
@@ -205,7 +296,10 @@
    "xy": [
     1285,
     2737
-   ]
+   ],
+   "es": {
+    "t": "Gibón de manos blancas"
+   }
   },
   {
    "id": "amur",
@@ -214,7 +308,10 @@
    "xy": [
     968,
     3304
-   ]
+   ],
+   "es": {
+    "t": "Leopardo de Amur"
+   }
   },
   {
    "id": "snow",
@@ -223,7 +320,10 @@
    "xy": [
     1928,
     4083
-   ]
+   ],
+   "es": {
+    "t": "Leopardo de las nieves"
+   }
   },
   {
    "id": "alligator",
@@ -232,7 +332,10 @@
    "xy": [
     2457,
     3100
-   ]
+   ],
+   "es": {
+    "t": "Aligátor chino"
+   }
   },
   {
    "id": "cockatoo",
@@ -241,7 +344,10 @@
    "xy": [
     2404,
     2858
-   ]
+   ],
+   "es": {
+    "t": "Cacatúa galerita"
+   }
   },
   {
    "id": "kookaburra",
@@ -250,7 +356,10 @@
    "xy": [
     2692,
     2888
-   ]
+   ],
+   "es": {
+    "t": "Cucaburra común"
+   }
   },
   {
    "id": "kangaroo",
@@ -260,17 +369,25 @@
    "xy": [
     2971,
     2457
-   ]
+   ],
+   "es": {
+    "t": "Canguro gris occidental",
+    "sub": "Australian Walkabout"
+   }
   },
   {
    "id": "wallaby",
    "cat": "animal",
-   "t": "Bennett\u2019s Wallaby",
+   "t": "Bennett’s Wallaby",
    "sub": "Australian Walkabout",
    "xy": [
     3024,
     2858
-   ]
+   ],
+   "es": {
+    "t": "Ualabí de Bennett",
+    "sub": "Australian Walkabout"
+   }
   },
   {
    "id": "flamingo",
@@ -279,7 +396,10 @@
    "xy": [
     3160,
     3100
-   ]
+   ],
+   "es": {
+    "t": "Flamenco chileno"
+   }
   },
   {
    "id": "redpanda",
@@ -288,7 +408,10 @@
    "xy": [
     2813,
     3538
-   ]
+   ],
+   "es": {
+    "t": "Panda rojo"
+   }
   },
   {
    "id": "penguin",
@@ -297,7 +420,10 @@
    "xy": [
     3879,
     2608
-   ]
+   ],
+   "es": {
+    "t": "Pingüino de Humboldt"
+   }
   },
   {
    "id": "otter",
@@ -306,7 +432,10 @@
    "xy": [
     5050,
     3516
-   ]
+   ],
+   "es": {
+    "t": "Nutria asiática de uñas pequeñas"
+   }
   },
   {
    "id": "eagle",
@@ -315,7 +444,10 @@
    "xy": [
     2344,
     1058
-   ]
+   ],
+   "es": {
+    "t": "Águila calva"
+   }
   },
   {
    "id": "tortoise",
@@ -324,7 +456,10 @@
    "xy": [
     2457,
     1346
-   ]
+   ],
+   "es": {
+    "t": "Tortuga"
+   }
   },
   {
    "id": "fennec",
@@ -333,7 +468,10 @@
    "xy": [
     5769,
     968
-   ]
+   ],
+   "es": {
+    "t": "Zorro fénec"
+   }
   },
   {
    "id": "hornbill",
@@ -342,7 +480,10 @@
    "xy": [
     1709,
     3138
-   ]
+   ],
+   "es": {
+    "t": "Cálao"
+   }
   },
   {
    "id": "axolotl",
@@ -352,7 +493,11 @@
    "xy": [
     3417,
     2850
-   ]
+   ],
+   "es": {
+    "t": "Ajolote",
+    "sub": "Rainforest Passage"
+   }
   },
   {
    "id": "saki",
@@ -361,7 +506,10 @@
    "xy": [
     4204,
     2495
-   ]
+   ],
+   "es": {
+    "t": "Saki de cara blanca"
+   }
   },
   {
    "id": "toucan",
@@ -370,7 +518,10 @@
    "xy": [
     4627,
     2268
-   ]
+   ],
+   "es": {
+    "t": "Tucán"
+   }
   },
   {
    "id": "frog",
@@ -379,7 +530,10 @@
    "xy": [
     4650,
     2858
-   ]
+   ],
+   "es": {
+    "t": "Rana dardo venenosa"
+   }
   },
   {
    "id": "swan",
@@ -388,12 +542,15 @@
    "xy": [
     5784,
     4559
-   ]
+   ],
+   "es": {
+    "t": "Cisne negro"
+   }
   },
   {
    "id": "s_top",
    "cat": "svc",
-   "t": "Dining \u00b7 Restrooms \u00b7 Water Fountain",
+   "t": "Dining · Restrooms · Water Fountain",
    "svc": [
     "Dining",
     "Restrooms",
@@ -408,12 +565,15 @@
     817,
     3296,
     975
-   ]
+   ],
+   "es": {
+    "t": "Comida · Baños · Fuente de agua"
+   }
   },
   {
    "id": "s_left",
    "cat": "svc",
-   "t": "Restrooms \u00b7 Water Fountain",
+   "t": "Restrooms · Water Fountain",
    "svc": [
     "Restrooms",
     "Water Fountain"
@@ -427,7 +587,10 @@
     1482,
     2276,
     1762
-   ]
+   ],
+   "es": {
+    "t": "Baños · Fuente de agua"
+   }
   },
   {
    "id": "s_kiosk",
@@ -445,7 +608,10 @@
     1928,
     5648,
     2072
-   ]
+   ],
+   "es": {
+    "t": "Comida"
+   }
   },
   {
    "id": "s_right2",
@@ -463,12 +629,15 @@
     2125,
     5360,
     2261
-   ]
+   ],
+   "es": {
+    "t": "Comida"
+   }
   },
   {
    "id": "s_right",
    "cat": "svc",
-   "t": "Dining \u00b7 Gift Shop \u00b7 First Aid",
+   "t": "Dining · Gift Shop · First Aid",
    "svc": [
     "Dining",
     "Gift Shop",
@@ -483,7 +652,10 @@
     2109,
     6041,
     2253
-   ]
+   ],
+   "es": {
+    "t": "Comida · Tienda · Primeros auxilios"
+   }
   },
   {
    "id": "s_fountain",
@@ -501,7 +673,10 @@
     3674,
     2374,
     3811
-   ]
+   ],
+   "es": {
+    "t": "Fuente de agua"
+   }
   },
   {
    "id": "info",
@@ -519,7 +694,52 @@
     3939,
     5020,
     4075
-   ]
+   ],
+   "es": {
+    "t": "Información"
+   }
+  },
+  {
+   "id": "meet1",
+   "cat": "meet",
+   "demo": true,
+   "t": "Meeting point A (Demo)",
+   "sub": "Entrance plaza",
+   "d": [
+    "Demo content: shows how a meeting point would appear on the map. The Zoo would choose the real meeting points."
+   ],
+   "xy": [
+    5837,
+    4748
+   ],
+   "es": {
+    "t": "Punto de encuentro A (Demo)",
+    "sub": "Plaza de la entrada",
+    "d": [
+     "Contenido de demostración: muestra cómo se vería un punto de encuentro en el mapa. El Zoo elegiría los puntos reales."
+    ]
+   }
+  },
+  {
+   "id": "meet2",
+   "cat": "meet",
+   "demo": true,
+   "t": "Meeting point B (Demo)",
+   "sub": "Courtyard",
+   "d": [
+    "Demo content: shows how a meeting point would appear on the map. The Zoo would choose the real meeting points."
+   ],
+   "xy": [
+    4650,
+    4143
+   ],
+   "es": {
+    "t": "Punto de encuentro B (Demo)",
+    "sub": "Patio",
+    "d": [
+     "Contenido de demostración: muestra cómo se vería un punto de encuentro en el mapa. El Zoo elegiría los puntos reales."
+    ]
+   }
   }
  ],
  "events": [
@@ -531,11 +751,20 @@
    ],
    "t": "IllumaNature entry",
    "d": [
-    "November 11 \u2013 January 10, 2027 \u00b7 5\u20139 PM. Rain or shine.",
+    "November 11 – January 10, 2027 · 5–9 PM. Rain or shine.",
     "On event days the Zoo closes at 4:00 PM; the gate re-opens at 5:00 PM for the event.",
     "Closed on Christmas Eve and Christmas Day.",
-    "General Admission $39.95 \u00b7 Children (2\u201312) $29.95. SB Zoo Members save $5."
-   ]
+    "General Admission $39.95 · Children (2–12) $29.95. SB Zoo Members save $5."
+   ],
+   "es": {
+    "t": "Entrada a IllumaNature",
+    "d": [
+     "11 de noviembre – 10 de enero de 2027 · 17:00–21:00. Con lluvia o sol.",
+     "Los días del evento el Zoo cierra a las 16:00 y la puerta vuelve a abrir a las 17:00.",
+     "Cerrado en Nochebuena y Navidad.",
+     "Entrada general 39,95 $ · Niños (2–12) 29,95 $. Los miembros ahorran 5 $."
+    ]
+   }
   },
   {
    "id": "ev_train",
@@ -546,8 +775,15 @@
    "t": "IllumaNature Express",
    "d": [
     "A nighttime train ride around the Zoo.",
-    "Included once in the Ultimate IllumaNature Experience: $46.95 \u00b7 Children (2\u201312) $35.95. SB Zoo Members save $6."
-   ]
+    "Included once in the Ultimate IllumaNature Experience: $46.95 · Children (2–12) $35.95. SB Zoo Members save $6."
+   ],
+   "es": {
+    "t": "IllumaNature Express",
+    "d": [
+     "Un paseo nocturno en tren alrededor del Zoo.",
+     "Incluido una vez en la Ultimate IllumaNature Experience: 46,95 $ · Niños (2–12) 35,95 $. Los miembros ahorran 6 $."
+    ]
+   }
   },
   {
    "id": "ev_train2",
@@ -559,7 +795,14 @@
    "d": [
     "A nighttime train ride around the Zoo.",
     "Included once in the Ultimate IllumaNature Experience."
-   ]
+   ],
+   "es": {
+    "t": "IllumaNature Express",
+    "d": [
+     "Un paseo nocturno en tren alrededor del Zoo.",
+     "Incluido una vez en la Ultimate IllumaNature Experience."
+    ]
+   }
   },
   {
    "id": "ev_food",
@@ -571,9 +814,75 @@
    "d": [
     "The Ridley-Tree House Restaurant and concession stands throughout the Zoo have food, drinks and adult beverages.",
     "Guests may bring their own food. Outside alcohol is prohibited."
-   ]
+   ],
+   "es": {
+    "t": "Comida y bebida en IllumaNature",
+    "d": [
+     "El Ridley-Tree House Restaurant y los puestos del Zoo ofrecen comida, bebidas y bebidas para adultos.",
+     "Se puede traer comida propia. No se permite traer alcohol."
+    ]
+   }
   }
  ],
  "W": 7742,
- "H": 5768
+ "H": 5768,
+ "signs": [
+  {
+   "id": "s1",
+   "n": 1,
+   "t": "Entrance plaza",
+   "xy": [
+    5746,
+    4839
+   ]
+  },
+  {
+   "id": "s2",
+   "n": 2,
+   "t": "Courtyard",
+   "xy": [
+    4877,
+    4234
+   ]
+  },
+  {
+   "id": "s3",
+   "n": 3,
+   "t": "Main path, upper junction",
+   "xy": [
+    4650,
+    2004
+   ]
+  },
+  {
+   "id": "s4",
+   "n": 4,
+   "t": "Near the Australian Walkabout",
+   "xy": [
+    2533,
+    2533
+   ]
+  }
+ ],
+ "tour": [
+  "entrance",
+  "penguin",
+  "giraffe",
+  "lion",
+  "gorilla",
+  "condor",
+  "wings",
+  "redpanda",
+  "entrance"
+ ],
+ "svcES": {
+  "Dining": "Comida",
+  "Restrooms": "Baños",
+  "Water Fountain": "Fuente de agua",
+  "First Aid": "Primeros auxilios",
+  "Gift Shop": "Tienda",
+  "Information": "Información",
+  "Sensory Backpack Checkout": "Préstamo de mochila sensorial",
+  "Wheelchair, stroller and ECV rental": "Alquiler de sillas de ruedas, cochecitos y ECV"
+ }
 }

@@ -13,45 +13,51 @@
 <body>
 <header class="top">
   <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
-    <div><b>Santa Barbara Zoo</b><small>Interactive map · live preview</small></div></div>
-  <div class="hbtns"><button class="listbtn rtb" id="routebtn" aria-pressed="false" aria-label="Route"><svg viewBox="0 0 24 24"><path d="M5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7 17h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6" /></svg><span>Route</span></button><button class="listbtn" id="listbtn" aria-controls="list" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>All places</span></button></div>
+    <div><b>Santa Barbara Zoo</b><small data-i="sub">Interactive map · live preview</small></div></div>
+  <div class="hbtns">
+    <div class="langs" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="es" aria-pressed="false">ES</button></div>
+    <button class="listbtn rtb" id="routebtn" aria-pressed="false" aria-label="Route"><svg viewBox="0 0 24 24"><path d="M5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7 17h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6"/></svg><span data-i="route">Route</span></button>
+    <button class="listbtn" id="listbtn" aria-controls="list" aria-expanded="false" aria-label="All places"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-i="all">All places</span></button>
+  </div>
 </header>
-<nav class="chips" aria-label="Map layers">
-  <button class="chip on" data-layer="animal" aria-pressed="true"><i class="dot animal"></i>Animals</button>
-  <button class="chip on" data-layer="area" aria-pressed="true"><i class="dot area"></i>Areas &amp; rides</button>
-  <button class="chip on" data-layer="svc" aria-pressed="true"><i class="dot svc"></i>Services</button>
+<div class="searchrow">
+  <div class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="sq" type="search" autocomplete="off" placeholder="Search animals, food, restrooms…" aria-label="Search"><div class="sres" id="sres" hidden></div></div>
+</div>
+<nav class="chips" id="cats" aria-label="Categories"></nav>
+<nav class="chips seasons" aria-label="Seasons and layers">
   <button class="chip ev" data-layer="event" aria-pressed="false"><i class="dot event"></i>IllumaNature</button>
+  <button class="chip sea" data-season="spring" aria-pressed="false"><i class="dot sp"></i><span data-i="spring">Spring</span></button>
+  <button class="chip sea" data-season="summer" aria-pressed="false"><i class="dot su"></i><span data-i="summer">Summer</span></button>
+  <button class="chip sea" data-season="fall" aria-pressed="false"><i class="dot fa"></i><span data-i="fall">Fall</span></button>
+  <button class="chip sea" data-season="winter" aria-pressed="false"><i class="dot wi"></i><span data-i="winter">Winter</span></button>
+  <button class="chip tour" id="tourbtn" aria-pressed="false"><span data-i="tour">Highlights tour (Demo)</span></button>
+  <button class="chip orig" id="origbtn" aria-pressed="false" data-i="orig">Original map</button>
 </nav>
-<nav class="chips seasons" aria-label="Seasons">
-  <span class="lbl2">Season</span>
-  <button class="chip sea" data-season="spring" aria-pressed="false"><i class="dot sp"></i>Spring</button>
-  <button class="chip sea" data-season="summer" aria-pressed="false"><i class="dot su"></i>Summer</button>
-  <button class="chip sea" data-season="fall" aria-pressed="false"><i class="dot fa"></i>Fall</button>
-  <button class="chip sea" data-season="winter" aria-pressed="false"><i class="dot wi"></i>Winter</button>
-  <button class="chip orig" id="origbtn" aria-pressed="false">Original map</button>
-</nav>
-
-<div class="mapwrap"><main id="map" aria-label="Santa Barbara Zoo map"></main><section class="routebar" id="routebar" hidden>
-  <div class="rsum" id="rsum"><span id="rsumt"></span><button id="redit" class="mini">Edit</button><button id="rclear2" class="mini clear">Clear</button></div>
-  <div class="rrow"><label for="startsel">From</label><select id="startsel"></select><button id="hereBtn" class="mini">I’m here</button></div>
-  <div class="rrow"><label for="destsel">To</label><select id="destsel"></select></div>
-  <div class="rrow rfoot"><label class="chk"><input type="checkbox" id="avoid"> Avoid stairs &amp; steep slopes</label><button id="clearRoute" class="mini clear">Clear route</button></div>
+<div class="mapwrap"><main id="map" aria-label="Santa Barbara Zoo map"></main>
+<section class="routebar" id="routebar" hidden>
+  <div class="rsum" id="rsum"><span id="rsumt"></span><button id="redit" class="mini" data-i="edit">Edit</button><button id="rclear2" class="mini clear" data-i="clear">Clear</button></div>
+  <div class="rrow"><label for="startsel" data-i="from">From</label><select id="startsel"></select><button id="hereBtn" class="mini" data-i="here">I’m here</button></div>
+  <div class="rrow"><label for="destsel" data-i="to">To</label><select id="destsel"></select></div>
+  <div class="rrow qr"><span data-i="scan">QR signposts (Demo):</span><span id="scanchips"></span></div>
+  <div class="rrow rfoot"><label class="chk"><input type="checkbox" id="avoid"> <span data-i="avoid">Avoid stairs &amp; steep slopes</span></label><button id="clearRoute" class="mini clear" data-i="clearRoute">Clear route</button></div>
+  <div class="near" id="near" hidden></div>
   <p class="rmsg" id="rmsg" aria-live="polite"></p>
-</section><div class="fx" id="fx" aria-hidden="true"><div class="tint"></div><div class="parts"></div></div></div>
+</section>
+<div class="tourcard" id="tourcard" hidden></div>
+<div class="fx" id="fx" aria-hidden="true"><div class="tint"></div><div class="parts"></div></div></div>
 <div class="bars">
 <div class="seabar" id="seabar" hidden></div>
-<div class="evbar" id="evbar" hidden>
-  <b>IllumaNature</b> · Nov 11 – Jan 10, 2027 · 5–9 PM <button id="evinfo">Details</button>
-</div></div>
+<div class="evbar" id="evbar" hidden><b>IllumaNature</b> · <span data-i="evdates">Nov 11 – Jan 10, 2027 · 5–9 PM</span> <button id="evinfo" data-i="details">Details</button></div></div>
 <section class="sheet" id="sheet" aria-live="polite" hidden>
   <button class="close" id="close" aria-label="Close">×</button>
   <div id="sheetbody"></div>
 </section>
 <aside class="list" id="list" hidden>
-  <div class="listhead"><input id="q" type="search" placeholder="Search animals, food, restrooms…" aria-label="Search"><button class="close" id="listclose" aria-label="Close list">×</button></div>
+  <div class="listhead"><input id="q" type="search" placeholder="Search…" aria-label="Search"><button class="close" id="listclose" aria-label="Close list">×</button></div>
   <div id="listbody"></div>
 </aside>
-<footer class="foot">Preview by <b>Map2follow</b>, based on the Santa Barbara Zoo map · Original artwork © Santa Barbara Zoo · Not an official Zoo page</footer>
+<div class="toast" id="toast" hidden></div>
+<footer class="foot" data-i="foot">Preview by <b>Map2follow</b>, based on the Santa Barbara Zoo map · Original artwork © Santa Barbara Zoo · Not an official Zoo page</footer>
 <script src="vendor/leaflet.js"></script>
 <script src="app.js"></script>
 </body>
