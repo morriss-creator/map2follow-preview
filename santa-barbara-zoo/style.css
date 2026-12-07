@@ -20,11 +20,12 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 .chip.ev.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 .dot.animal{background:var(--accent)}.dot.area{background:var(--area);box-shadow:0 0 0 2px #fff inset}.dot.svc{background:var(--brown)}.dot.event{background:#ffd23f;box-shadow:0 0 6px #ffd23f}
-#map{flex:1;background:#fff;min-height:0}
+.mapwrap{position:relative;flex:1;min-height:0}
+#map{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#12404a 0%,#0a1b20 70%)}
 .leaflet-container{font-family:inherit}
 .pin{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .15s}
 .pin svg{width:16px;height:16px;fill:#fff}
-.pin.animal{background:var(--accent)}.pin.area{background:var(--area)}.pin.svc{background:var(--brown);width:26px;height:26px}
+.pin.animal{background:var(--accent)}.pin.area{background:var(--area)}.pin.svc{background:var(--brown);width:26px;height:26px}.pin.svc svg{width:14px;height:14px}
 .pin.event{background:#ffd23f;border-color:#fff6cc;box-shadow:0 0 0 6px rgba(255,210,63,.35),0 0 22px 6px rgba(255,210,63,.8);animation:glow 2s ease-in-out infinite}
 .pin.event svg{fill:#3b2a00}
 @keyframes glow{50%{box-shadow:0 0 0 10px rgba(255,210,63,.15),0 0 30px 10px rgba(255,210,63,.9)}}
@@ -48,7 +49,7 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
 #listbody{overflow:auto;padding:6px 14px calc(16px + env(safe-area-inset-bottom))}
 #listbody h3{font:700 12px "Instrument Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9cc3bd;margin:14px 0 6px}
 #listbody button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:11px 2px;font:15px "Instrument Sans",sans-serif;cursor:pointer}
-.evbar{position:fixed;z-index:900;left:50%;transform:translateX(-50%);bottom:calc(46px + env(safe-area-inset-bottom));background:#0d2b33;color:var(--ink);border:1px solid #ffd23f;border-radius:999px;padding:7px 8px 7px 14px;font-size:13px;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.evbar{background:#0d2b33;color:var(--ink);border:1px solid #ffd23f;border-radius:999px;padding:7px 8px 7px 14px;font-size:13px;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.35)}
 .evbar b{color:#ffd23f}
 .evbar button{margin-left:6px;background:#ffd23f;color:#2b2000;border:0;border-radius:999px;padding:5px 10px;font:700 12px "Instrument Sans",sans-serif;cursor:pointer}
 .foot{font-size:11px;color:#9cc3bd;background:var(--bg);padding:6px 12px calc(6px + env(safe-area-inset-bottom));text-align:center;border-top:1px solid var(--line)}
@@ -58,6 +59,98 @@ body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
  .list{left:16px;right:auto;top:118px;bottom:40px;height:auto;width:360px;border-radius:18px}
 }
 path.svcbox.sel{stroke-width:4;fill-opacity:.25}
-.pin.svc{display:none}
 @media (max-width:819px){.sheeton .evbar{display:none}}
 .leaflet-container img.leaflet-tile{mix-blend-mode:normal}
+
+/* ---------- vector map ---------- */
+.zmap{--land:#8cc17e;--landedge:rgba(214,240,226,.35);--forest:#2f7a57;--grass:#8fc07f;--meadow:#c9dc8f;--sand:#e8d3a0;--rock:#b88a68;--rockedge:#d7ae8c;--stone:#b7bdb0;--water:#4fb3d9;--wateredge:#9be0f2;--path:#f8f4e9;--pathedge:#e0d6c0;--roof:#ff5a3c;--wall:#f4e5cc;
+ --tsh:rgba(8,40,34,.35);--ta:#2a6f4e;--tb:#348a5c;--tha:#4fa874;--thb:#62b985;--bloom:#ffb8d0;--bloomo:0;--snowo:0;--tl:#0f6e73;--tc:#ff5a3c;--trkbed:#d8c9a6;--trkties:#7a6446;--steep:#ff5a3c}
+.zmap[data-season=spring]{--land:#a6d98c;--forest:#3c9a68;--grass:#a8dc8c;--meadow:#dcee9f;--sand:#efdfb0;--water:#5cc4e6;--ta:#4aa872;--tb:#5dbb82;--tha:#86d49a;--thb:#9be0ac;--bloomo:1}
+.zmap[data-season=summer]{--land:#86b955;--forest:#2a784a;--grass:#86bb58;--meadow:#d6d06c;--sand:#ecca8a;--water:#35a5d8;--wateredge:#82dcf2;--ta:#23663f;--tb:#2d7c49;--tha:#3f9a5a;--thb:#52ae68}
+.zmap[data-season=fall]{--land:#b9b35c;--forest:#8a7a38;--grass:#b8b25c;--meadow:#dcb55e;--sand:#d9b57a;--rock:#a87a5a;--water:#5a9fb5;--wateredge:#9bc9d6;--ta:#c4552a;--tb:#df8a2c;--tha:#e8a13a;--thb:#f4c04e;--roof:#ff5a3c}
+.zmap[data-season=winter]{--land:#e4eff1;--landedge:rgba(255,255,255,.55);--forest:#4c7f78;--grass:#e2eef0;--meadow:#eef6f6;--sand:#d9e5e7;--rock:#a2a9b5;--rockedge:#e9eff3;--stone:#cdd6dc;--water:#9bd5ea;--wateredge:#e4f6fc;--path:#fbfdff;--pathedge:#cfdce3;--ta:#2d6760;--tb:#3a7c72;--tha:#5b9a90;--thb:#6fb0a4;--snowo:1;--trkbed:#e8eef1;--trkties:#8d8a86}
+.zmap path,.zmap rect,.zmap circle{transition:fill .8s ease,stroke .8s ease,opacity .8s ease}
+.zmap .land-halo{fill:none;stroke:var(--landedge);stroke-width:30;stroke-linejoin:round;filter:blur(.2px)}
+.zmap .c-land{fill:var(--land)}
+.zmap .c-forest{fill:var(--forest)}
+.zmap .c-grass{fill:var(--grass)}
+.zmap .c-meadow{fill:var(--meadow)}
+.zmap .c-sand{fill:var(--sand)}
+.zmap .c-rocksh{fill:#0a1b20;opacity:.28}
+.zmap .c-rock{fill:var(--rock);stroke:var(--rockedge);stroke-width:2.5;stroke-linejoin:round}
+.zmap .c-stone{fill:var(--stone)}
+.zmap .t-sh{fill:var(--tsh)}.zmap .t-a{fill:var(--ta)}.zmap .t-b{fill:var(--tb)}.zmap .t-ha{fill:var(--tha)}.zmap .t-hb{fill:var(--thb)}
+.zmap .t-bloom{fill:var(--bloom);opacity:var(--bloomo)}
+.zmap .t-snow{fill:#fff;opacity:var(--snowo)}
+.zmap .c-water{fill:var(--water);stroke:var(--wateredge);stroke-width:5;stroke-linejoin:round}
+.zmap .c-pathsh{fill:#0a1b20;opacity:.18}
+.zmap .c-path{fill:var(--path);stroke:var(--pathedge);stroke-width:3;stroke-linejoin:round}
+.zmap .trk-bed{fill:none;stroke:var(--trkbed);stroke-width:13;stroke-linejoin:round;opacity:.95}
+.zmap .trk-ties{fill:none;stroke:var(--trkties);stroke-width:13;stroke-dasharray:2.5 6;stroke-linejoin:round}
+.zmap .roof-sh{fill:#0a1b20;opacity:.3}
+.zmap .wall{fill:var(--wall);stroke:#d9c6a6;stroke-width:2}
+.zmap .c-roof{fill:var(--roof);stroke:#b53a22;stroke-width:3;stroke-linejoin:round}
+.zmap .c-steep{fill:var(--steep)}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:500;overflow:hidden}
+.fx .tint{position:absolute;inset:0;opacity:0;transition:opacity .8s ease,background .8s ease}
+.fx .parts{position:absolute;left:0;right:0;top:-320px;height:calc(100% + 320px);opacity:0;transition:opacity .8s ease;will-change:transform;animation:fall 16s linear infinite}
+@keyframes fall{to{transform:translateY(320px)}}
+body[data-season=spring] .fx .tint{opacity:1;background:linear-gradient(180deg,rgba(255,196,220,.14),rgba(255,255,255,0) 60%)}
+body[data-season=summer] .fx .tint{opacity:1;background:radial-gradient(ellipse at 85% -10%,rgba(255,226,140,.38),rgba(255,226,140,0) 60%)}
+body[data-season=fall] .fx .tint{opacity:1;background:linear-gradient(180deg,rgba(214,120,40,.16),rgba(120,50,10,.10))}
+body[data-season=winter] .fx .tint{opacity:1;background:linear-gradient(180deg,rgba(150,190,235,.22),rgba(220,235,255,.10))}
+body[data-season=winter] .fx .parts{opacity:1;background-image:radial-gradient(circle,#fff 0 2.2px,transparent 3px),radial-gradient(circle,#fff 0 1.6px,transparent 2.4px),radial-gradient(circle,#fff 0 3px,transparent 3.8px);background-size:160px 160px,110px 110px,240px 240px;background-position:10px 20px,60px 90px,120px 40px;animation-duration:12s}
+body[data-season=spring] .fx .parts{opacity:.9;background-image:radial-gradient(ellipse,#ffc2d8 0 3px,transparent 4px),radial-gradient(ellipse,#fff 0 2px,transparent 3px);background-size:260px 260px,190px 190px;background-position:30px 50px,120px 140px;animation-duration:22s}
+body[data-season=fall] .fx .parts{opacity:.95;background-image:radial-gradient(ellipse,#e8782a 0 3.6px,transparent 4.6px),radial-gradient(ellipse,#c4452a 0 3px,transparent 4px);background-size:280px 280px,210px 210px;background-position:60px 20px,150px 120px;animation-duration:20s}
+@media (prefers-reduced-motion:reduce){.fx .parts{animation:none}.zmap *{transition:none!important}}
+.chips.seasons{padding-top:0;border-top:0}
+.chips .lbl2{flex:none;align-self:center;font:700 11px "Instrument Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9cc3bd;padding:0 2px 0 4px}
+.chip.sea.on{background:var(--ink);color:var(--bg)}
+.chip.orig.on{background:#ffd7cf;color:#5a1a0d;border-color:#ffd7cf}
+.dot.sp{background:#f7a8c8}.dot.su{background:#f1c232}.dot.fa{background:#e0682a}.dot.wi{background:#cfe9ff;box-shadow:0 0 0 1px #6aa0c4 inset}
+.chip .ico{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hbtns{display:flex;gap:8px;flex:none}.listbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (max-width:520px){.listbtn span{display:none}.listbtn{padding:9px 11px}.brand small{display:none}}
+.bars{position:fixed;z-index:900;left:50%;transform:translateX(-50%);bottom:calc(46px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:8px;width:calc(100% - 24px);max-width:520px;pointer-events:none}
+.bars>*{pointer-events:auto}
+.seabar{background:rgba(13,43,51,.96);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:9px 12px;font-size:12.5px;line-height:1.4;box-shadow:0 4px 18px rgba(0,0,0,.35);width:100%}
+.seabar b{font-family:"Familjen Grotesk",sans-serif;font-size:14px;color:#fff}
+.seabar small{display:block;color:#9cc3bd;margin-top:3px}
+.routebar{position:absolute;z-index:950;left:10px;right:10px;top:10px;background:rgba(13,43,51,.97);border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 8px 30px rgba(0,0,0,.4);max-width:520px}
+.rrow{display:flex;align-items:center;gap:8px;margin:5px 0}
+.rrow label{flex:none;width:36px;font:700 11px "Instrument Sans",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#9cc3bd}
+.rrow select{flex:1;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px;font:14px "Instrument Sans",sans-serif;min-height:38px}
+.mini{flex:none;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:8px 12px;font:700 13px "Instrument Sans",sans-serif;cursor:pointer;min-height:36px}
+.mini.on{background:#fff;color:var(--cta)}
+.mini.clear{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.rrow.rfoot{justify-content:space-between}
+.rrow .chk{width:auto;display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font:13px "Instrument Sans",sans-serif;color:var(--ink)}
+.rmsg{margin:4px 0 0;font-size:12.5px;color:#ffb3a3;min-height:0}.rmsg:empty{display:none}
+.sheet .acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sheet .btn{border:0;border-radius:999px;padding:10px 16px;font:700 14px "Instrument Sans",sans-serif;cursor:pointer;min-height:42px}
+.sheet .btn.go{background:var(--cta);color:#fff}
+.sheet .btn.sec{background:rgba(13,43,51,.08);color:#0d2b33}
+.sheet.event .btn.sec{background:rgba(255,255,255,.12);color:var(--ink)}
+.route-casing{stroke:#fff}
+path.route-main{stroke-dasharray:1 12;animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-13}}
+.pin.you{background:var(--bg);width:26px;height:26px;border-color:#fff;box-shadow:0 0 0 6px rgba(255,90,60,.35)}
+.pin.you:after{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.pin.dest{background:var(--accent);width:34px;height:34px;box-shadow:0 0 0 7px rgba(255,90,60,.3)}
+.pin.dest svg{width:18px}
+.pin.start{background:#0f6e73;width:26px;height:26px}
+.picking #map{cursor:crosshair}
+.picknote{position:absolute;z-index:960;left:50%;transform:translateX(-50%);bottom:18px;background:var(--accent);color:#fff;border-radius:999px;padding:9px 16px;font:700 14px "Instrument Sans",sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.leaflet-control-zoom{margin-top:12px!important}
+.sheeton .bars{display:none}
+@media (min-width:820px){.routebar{left:auto;right:16px;top:12px}}
+@media (pointer:coarse){.leaflet-control-zoom{display:none}}
+
+.lbl.albl{display:none;background:rgba(10,27,32,.78);font-size:11px;padding:1px 6px;pointer-events:none}
+#map.zl .lbl.albl{display:block}
+.zmap[data-season=winter]{--path:#ffffff;--pathedge:#9db3c2;--grass:#d5e5ec;--land:#d5e5ec;--meadow:#e6f0f4}
+
+.rsum{display:none;align-items:center;gap:8px;font-size:14px}
+.rsum span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.routebar.compact .rrow,.routebar.compact .rmsg{display:none}
+.routebar.compact .rsum{display:flex}
