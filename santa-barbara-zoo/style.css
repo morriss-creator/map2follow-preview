@@ -111,7 +111,7 @@ body[data-season=fall] .fx .tint{opacity:1;background:radial-gradient(ellipse at
 body[data-season=winter] .fx .tint{opacity:1;background:linear-gradient(180deg,rgba(205,222,240,.12),rgba(190,210,225,0) 55%)}
 .fx .mist{position:absolute;top:0;bottom:0;left:0;width:200%;opacity:0;transition:opacity 1.2s ease;will-change:transform;animation:drift 90s linear infinite;background:radial-gradient(ellipse 22% 30% at 12% 30%,rgba(235,242,246,.38),transparent 70%),radial-gradient(ellipse 28% 22% at 38% 75%,rgba(235,242,246,.30),transparent 70%),radial-gradient(ellipse 22% 30% at 62% 30%,rgba(235,242,246,.38),transparent 70%),radial-gradient(ellipse 28% 22% at 88% 75%,rgba(235,242,246,.30),transparent 70%)}
 @keyframes drift{to{transform:translateX(-50%)}}
-body[data-season=winter] .fx .mist{opacity:.55}
+body[data-season=winter] .fx .mist{opacity:.4}
 body[data-season=spring] .fx .parts{opacity:.55;background-image:radial-gradient(ellipse 3px 2px,#b9a2e6 0 70%,transparent 100%),radial-gradient(ellipse 2px 2px,#fff3f6 0 70%,transparent 100%);background-size:320px 320px,260px 260px;background-position:30px 50px,150px 170px;animation-duration:26s}
 body[data-season=fall] .fx .parts{opacity:.5;background-image:radial-gradient(ellipse 4px 2.5px,#c98a3a 0 70%,transparent 100%),radial-gradient(ellipse 3px 2px,#a8642c 0 70%,transparent 100%);background-size:340px 340px,280px 280px;background-position:60px 20px,170px 140px;animation-duration:24s}
 .fx .vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 70% at 50% 48%,transparent 55%,rgba(12,22,18,.28) 100%)}
@@ -314,3 +314,18 @@ path.route-main{transition:opacity .5s ease}
 .pinwrap>.pin.med.sel{transform:translate(-50%,-50%) scale(calc(var(--ps)*1.3))}
 .pin.med{box-shadow:0 0 0 4px var(--accent),0 5px 12px rgba(0,0,0,.45)}
 .pin.med.area{box-shadow:0 0 0 4px var(--area),0 5px 12px rgba(0,0,0,.45)}
+/* ===== round 5: island ===== */
+#map.zlo{--ps:.46}
+#map.zlo .pin.svc,#map.zlo .pin.meet{transform:translate(-50%,-50%) scale(.8)}
+body #map,body .leaflet-container{background:#2b6363}
+body[data-season=spring] #map{background:#2b615e}
+body[data-season=fall] #map{background:#295959}
+body[data-season=winter] #map{background:#305961}
+#map{transition:background-color .9s ease}
+.fx .vig{background:radial-gradient(ellipse 80% 75% at 50% 48%,transparent 60%,rgba(8,30,32,.22) 100%)}
+/* signposts like the website example: navy tag with yellow border */
+.post b{background:#00175c;border:2px solid #ffc43d;border-radius:6px;color:#fff;width:22px;height:20px;font:800 11px/16px "Instrument Sans",sans-serif}
+.post:before{background:#4a4a4a}
+.post:after{display:none}
+.qrc{background:#00175c;border:2px solid #ffc43d}
+.lgi.sign b{background:#00175c;border-color:#ffc43d}

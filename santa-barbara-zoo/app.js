@@ -38,7 +38,7 @@ var SVCICON={'Dining':'<svg viewBox="0 0 24 24"><path d="M7 2v8a2 2 0 0 0 1.5 1.
 'Information':'<svg viewBox="0 0 24 24"><path d="M10.5 10h3v10h-3zM12 3.2a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8z"/></svg>'};
 var OFFICIAL={gorilla:1,condor:1,islandfox:1,meerkat:1,giraffe:1,lion:1,gibbon:1,amur:1,snow:1,alligator:1,cockatoo:1,kookaburra:1,kangaroo:1,wallaby:1,flamingo:1,redpanda:1,penguin:1,otter:1};
 var IMG={};
-var map,D,bounds,layers={},markers={},sel=null,night,evLayer,signLayer,grid,season=null,origOv,byId={},cat='all',ev=false;
+var map,D,bounds,PB,ISLB,layers={},markers={},sel=null,night,evLayer,signLayer,grid,season=null,origOv,byId={},cat='all',ev=false;
 var START={mode:'place',id:'entrance',xy:null},DEST=null,routeLayer=null,picking=false,youMarker=null,tourOn=false,curPop=null;
 Promise.all([fetch('data.json').then(function(r){return r.json()}),fetch('track.json').then(function(r){return r.json()}),loadGrid()]).then(function(r){init(r[0],r[1])});
 function loadGrid(){return new Promise(function(res){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=im.width;c.height=im.height;var x=c.getContext('2d');x.drawImage(im,0,0);var d=x.getImageData(0,0,im.width,im.height).data,n=im.width*im.height,g=new Uint8Array(n);for(var i=0;i<n;i++)g[i]=d[i*4];grid={w:im.width,h:im.height,a:g};res()};im.src='grid.png'})}
@@ -55,16 +55,17 @@ function pinHtml(p){
  return '<div class="pin area">'+ICON.area+'</div>'}
 function divIcon(html){return L.divIcon({className:'pinwrap',html:html,iconSize:[0,0],iconAnchor:[0,0]})}
 function init(d,trk){D=d;D.places.forEach(function(p){byId[p.id]=p});
- map=L.map('map',{crs:L.CRS.Simple,minZoom:1,maxZoom:4.5,zoomSnap:.25,zoomControl:false,attributionControl:false,maxBoundsViscosity:.9});
+ map=L.map("map",{crs:L.CRS.Simple,minZoom:-1,maxZoom:4.5,zoomSnap:.25,zoomControl:false,attributionControl:false,maxBoundsViscosity:.9});
  L.control.zoom({position:'bottomright'}).addTo(map);
  var Fit=L.Control.extend({onAdd:function(){var b=L.DomUtil.create('div','leaflet-bar fitc');b.innerHTML='<a href="#" role="button" aria-label="Show whole park" title="Show whole park">⤢</a>';L.DomEvent.on(b,'click',function(e){L.DomEvent.stop(e);fitPark(true)});return b}});new Fit({position:'bottomright'}).addTo(map);
  bounds=L.latLngBounds(map.unproject([0,d.H],5),map.unproject([d.W,0],5));
+ PB=L.latLngBounds(map.unproject([-768,6664],5),map.unproject([8510,-768],5));ISLB=L.latLngBounds(map.unproject([90,5760],5),map.unproject([7650,150],5));
  map.createPane('fxPane').style.zIndex=250;map.createPane('origPane').style.zIndex=350;map.createPane('trainPane').style.zIndex=390;
  map.getPane('fxPane').style.pointerEvents='none';map.getPane('trainPane').style.pointerEvents='none';
  setLook(curSeason());
- ['water-a','water-b','leaf-a','leaf-b'].forEach(function(n){L.imageOverlay('img/fx/'+n+'.webp',bounds,{pane:'fxPane',interactive:false,className:'fxo '+n}).addTo(map)});
+ ['water-a','water-b','leaf-a','leaf-b'].forEach(function(n){L.imageOverlay('img/fx/'+n+'.webp',PB,{pane:'fxPane',interactive:false,className:'fxo '+n}).addTo(map)});
  origOv=L.imageOverlay('img/sbzoo-map-2400.webp',bounds,{interactive:false,pane:'origPane'});
- map.setMaxBounds(bounds.pad(.15));
+ map.setMaxBounds(PB);
  fitPark(false);
  ['animal','area','svc','meet'].forEach(function(c){layers[c]=L.layerGroup().addTo(map)});
  d.places.forEach(function(p){
@@ -74,14 +75,14 @@ function init(d,trk){D=d;D.places.forEach(function(p){byId[p.id]=p});
  });
  signLayer=L.layerGroup().addTo(map);
  d.signs.forEach(function(s){L.marker(map.unproject(s.xy,5),{icon:divIcon('<div class="post"><b>'+s.n+'</b></div>'),title:'QR '+s.n}).on('click',function(){setSign(s.id)}).bindTooltip(function(){return t('sign')+' '+s.n+' (Demo)'},{direction:'top',offset:[0,-22],className:'lbl'}).addTo(signLayer)});
- night=L.rectangle(bounds.pad(.2),{stroke:false,fillColor:'#06132b',fillOpacity:.55,interactive:false});
+ night=L.rectangle(PB.pad(.3),{stroke:false,fillColor:'#06132b',fillOpacity:.55,interactive:false});
  evLayer=L.layerGroup();
  d.events.forEach(function(e){
   var m=L.marker(map.unproject(e.xy,5),{icon:divIcon('<div class="pin event">'+ICON.event+'</div>'),zIndexOffset:1000}).bindTooltip(function(){return nm(e)},{direction:'top',offset:[0,-16],className:'lbl'}).on('click',function(){show(Object.assign({cat:'event'},e),m)});
   m.addTo(evLayer);
  });
  var ts=function(z){$('map').style.setProperty('--ts',Math.pow(2,z-5).toFixed(4))};map.on('zoomanim',function(e){ts(e.zoom)});map.on('zoomend',function(){ts(map.getZoom())});ts(map.getZoom());
- var zl=function(){var z=map.getZoom();var el=$('map');el.classList.toggle('zl',z>=2.6);el.classList.toggle('zhi',z>=3.4)};map.on('zoomend',zl);zl();
+ var zl=function(){var z=map.getZoom();var el=$('map');el.classList.toggle('zlo',z<1.6);el.classList.toggle('zl',z>=2.6);el.classList.toggle('zhi',z>=3.4)};map.on('zoomend',zl);zl();
  map.on('click',function(e){if(picking){setYouHere(e.latlng);return}hide();$('sres').hidden=true});
  document.querySelectorAll('.chip[data-layer]').forEach(function(c){c.onclick=function(){toggleEv(!ev)}});
  document.querySelectorAll('.chip.sea').forEach(function(c){c.onclick=function(){var same=season===c.dataset.season&&!$('seabar').hidden;setSeason(c.dataset.season,!same)}});
@@ -111,7 +112,7 @@ function trains(pts){if(!pts||pts.length<3)return;var n=pts.length,cum=[0];
  place(true);map.on('zoomend viewreset',function(){place(true)});if(RM)return;
  function tick(ts){if(!last)last=ts;var dt=Math.min(100,ts-last);last=ts;if(!map._animatingZoom&&!document.hidden){s0+=speed*dt/1000;if(!moving&&((ts/100)|0)!==tick.f){tick.f=(ts/100)|0;place()}}requestAnimationFrame(tick)}
  requestAnimationFrame(tick)}
-function fitPark(anim){var d=D;if(innerWidth<820){var sz=map.getSize();map.setView(map.unproject([d.W*.5,d.H*.48],5),5+Math.log2(sz.y*.95/d.H),{animate:anim})}else map.fitBounds(bounds,{padding:[10,10],animate:anim});if(!anim)map.setMinZoom(Math.min(map.getZoom()-.5,1.5))}
+function fitPark(anim){map.fitBounds(ISLB,{padding:innerWidth<820?[6,6]:[24,24],animate:anim});if(!anim)map.setMinZoom(Math.min(map.getZoom()-.5,1.5))}
 function readHash(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var q={};h.split('&').forEach(function(kv){var a=kv.split('=');q[a[0]]=a[1]===undefined?'1':a[1]});
  if(q.lang==='es')setLang('es');if(q.illumanature)toggleEv(true);if(q.season&&T.en.season[q.season])setSeason(q.season,true);if(q.here)setSign(q.here);
  if(q.route){var r=q.route.split(',');if(byId[r[0]])setStart(r[0]);if(byId[r[1]])routeTo(r[1])}
@@ -134,7 +135,7 @@ function toggleEv(on){ev=on;var c=document.querySelector('.chip[data-layer="even
 function curSeason(){var m=new Date().getMonth();return (m===11||m<2)?'winter':m<5?'spring':m<8?'summer':'fall'}
 var curTL=null,oldTL=[],zTop=1;
 function setLook(s){if(curTL&&curTL._s===s)return;
- var nl=L.tileLayer('tiles/'+s+'/{z}/{x}_{y}.webp',{bounds:bounds,noWrap:true,minNativeZoom:0,maxNativeZoom:4,maxZoom:6,tileSize:256,keepBuffer:4,updateWhenZooming:false,className:'tl'});
+ var nl=L.tileLayer('tiles/'+s+'/{z}/{x}_{y}.webp',{bounds:PB,noWrap:true,minNativeZoom:0,maxNativeZoom:4,maxZoom:6,tileSize:256,keepBuffer:4,updateWhenZooming:false,className:'tl'});
  nl._s=s;nl.setZIndex(++zTop);
  if(!curTL){nl.addTo(map);curTL=nl;return}
  nl.setOpacity(0);nl.addTo(map);var old=curTL;oldTL.push(old);curTL=nl;var done=false;
