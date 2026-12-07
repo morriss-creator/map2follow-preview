@@ -59,11 +59,10 @@ function init(d,trk){D=d;D.places.forEach(function(p){byId[p.id]=p});
  L.control.zoom({position:'bottomright'}).addTo(map);
  var Fit=L.Control.extend({onAdd:function(){var b=L.DomUtil.create('div','leaflet-bar fitc');b.innerHTML='<a href="#" role="button" aria-label="Show whole park" title="Show whole park">⤢</a>';L.DomEvent.on(b,'click',function(e){L.DomEvent.stop(e);fitPark(true)});return b}});new Fit({position:'bottomright'}).addTo(map);
  bounds=L.latLngBounds(map.unproject([0,d.H],5),map.unproject([d.W,0],5));
- PB=L.latLngBounds(map.unproject([-1104,6628],5),map.unproject([8850,-854],5));ISLB=L.latLngBounds(map.unproject([120,6300],5),map.unproject([7700,150],5));
+ PB=L.latLngBounds(map.unproject([-2152,8840],5),map.unproject([9828,-3312],5));ISLB=L.latLngBounds(map.unproject([170,5650],5),map.unproject([7600,250],5));
  map.createPane('fxPane').style.zIndex=250;map.createPane('origPane').style.zIndex=350;map.createPane('trainPane').style.zIndex=390;
  map.getPane('fxPane').style.pointerEvents='none';map.getPane('trainPane').style.pointerEvents='none';
  setLook(curSeason());
- ['water-a','water-b'].forEach(function(n){L.imageOverlay('img/fx/'+n+'.webp',PB,{pane:'fxPane',interactive:false,className:'fxo '+n}).addTo(map)});
  map.createPane('steepPane').style.zIndex=300;map.getPane('steepPane').style.pointerEvents='none';L.imageOverlay('img/steep.webp',bounds,{pane:'steepPane',interactive:false,className:'steepov'}).addTo(map);
  origOv=L.imageOverlay('img/sbzoo-map-2400.webp',bounds,{interactive:false,pane:'origPane'});
  map.setMaxBounds(PB);
@@ -114,7 +113,7 @@ function trains(pts){if(!pts||pts.length<3)return;var n=pts.length,cum=[0];
  place(true);map.on('zoomend viewreset',function(){place(true)});if(RM)return;
  function tick(ts){if(!last)last=ts;var dt=Math.min(100,ts-last);last=ts;if(!map._animatingZoom&&!document.hidden){s0+=speed*dt/1000;if(!moving&&((ts/100)|0)!==tick.f){tick.f=(ts/100)|0;place()}}requestAnimationFrame(tick)}
  requestAnimationFrame(tick)}
-function fitPark(anim){map.fitBounds(ISLB,{padding:innerWidth<820?[6,6]:[24,24],animate:anim});if(!anim)map.setMinZoom(Math.min(map.getZoom()-.5,1.5))}
+function fitPark(anim){map.fitBounds(ISLB,{padding:innerWidth<820?[0,0]:[16,16],animate:anim});if(!anim)map.setMinZoom(Math.min(map.getZoom()-.75,1.5))}
 function readHash(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var q={};h.split('&').forEach(function(kv){var a=kv.split('=');q[a[0]]=a[1]===undefined?'1':a[1]});
  if(q.lang==='es')setLang('es');if(q.illumanature)toggleEv(true);if(q.season&&T.en.season[q.season])setSeason(q.season,true);if(q.here)setSign(q.here);
  if(q.route){var r=q.route.split(',');if(byId[r[0]])setStart(r[0]);if(byId[r[1]])routeTo(r[1])}

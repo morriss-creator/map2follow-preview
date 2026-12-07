@@ -351,3 +351,7 @@ body[data-season=winter] .fx .mist{opacity:.22}
 #map,body[data-season] #map{background:#2c3d36}
 body[data-season=winter] #map{background:#2c3d36}
 .steepov{opacity:.75}
+/* round 6b: real surroundings, bright daylight */
+#map,body[data-season] #map,body[data-season=winter] #map{background:#3c5046}
+body[data-season=summer] .fx .tint,body[data-season=spring] .fx .tint,body[data-season=fall] .fx .tint{background:none;opacity:0}
+.fx .vig{background:radial-gradient(ellipse 85% 80% at 50% 50%,transparent 65%,rgba(10,20,15,.14) 100%)}
