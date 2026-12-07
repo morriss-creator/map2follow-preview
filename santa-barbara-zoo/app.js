@@ -55,7 +55,7 @@ function pinHtml(p){
  return '<div class="pin area">'+ICON.area+'</div>'}
 function divIcon(html){return L.divIcon({className:'pinwrap',html:html,iconSize:[0,0],iconAnchor:[0,0]})}
 function init(d,trk){D=d;D.places.forEach(function(p){byId[p.id]=p});
- map=L.map("map",{crs:L.CRS.Simple,minZoom:-1,maxZoom:4.5,zoomSnap:.25,zoomControl:false,attributionControl:false,maxBoundsViscosity:.9});
+ map=L.map("map",{crs:L.CRS.Simple,minZoom:-1,maxZoom:5,zoomSnap:.25,zoomControl:false,attributionControl:false,maxBoundsViscosity:.9});
  L.control.zoom({position:'bottomright'}).addTo(map);
  var Fit=L.Control.extend({onAdd:function(){var b=L.DomUtil.create('div','leaflet-bar fitc');b.innerHTML='<a href="#" role="button" aria-label="Show whole park" title="Show whole park">⤢</a>';L.DomEvent.on(b,'click',function(e){L.DomEvent.stop(e);fitPark(true)});return b}});new Fit({position:'bottomright'}).addTo(map);
  bounds=L.latLngBounds(map.unproject([0,d.H],5),map.unproject([d.W,0],5));
@@ -136,12 +136,15 @@ function toggleEv(on){ev=on;var c=document.querySelector('.chip[data-layer="even
 function curSeason(){var m=new Date().getMonth();return (m===11||m<2)?'winter':m<5?'spring':m<8?'summer':'fall'}
 var curTL=null,oldTL=[],zTop=1;
 function setLook(s){if(curTL&&curTL._s===s)return;
- var nl=L.tileLayer('tiles/'+s+'/{z}/{x}_{y}.webp',{bounds:PB,noWrap:true,minNativeZoom:0,maxNativeZoom:4,maxZoom:6,tileSize:256,keepBuffer:4,updateWhenZooming:false,className:'tl'});
- nl._s=s;nl.setZIndex(++zTop);
+ var ZB=L.latLngBounds(map.unproject([0,5768],5),map.unproject([7742,0],5));
+ var b=L.tileLayer('tiles/'+s+'/{z}/{x}_{y}.webp',{bounds:PB,noWrap:true,minNativeZoom:0,maxNativeZoom:4,maxZoom:6,tileSize:256,keepBuffer:4,updateWhenZooming:false,className:'tl'});
+ var d=L.tileLayer('tiles/'+s+'/{z}/{x}_{y}.webp',{bounds:ZB,noWrap:true,minNativeZoom:5,maxNativeZoom:5,minZoom:4.5,maxZoom:6,tileSize:256,keepBuffer:2,updateWhenZooming:false,className:'tl'});
+ b.setZIndex(++zTop);d.setZIndex(++zTop);
+ var nl=L.layerGroup([b,d]);nl._s=s;nl.setOpacity=function(o){b.setOpacity(o);d.setOpacity(o)};
  if(!curTL){nl.addTo(map);curTL=nl;return}
  nl.setOpacity(0);nl.addTo(map);var old=curTL;oldTL.push(old);curTL=nl;var done=false;
  var go=function(){if(done)return;done=true;requestAnimationFrame(function(){nl.setOpacity(1)});setTimeout(function(){oldTL.forEach(function(o){if(o!==curTL)map.removeLayer(o)});oldTL=[]},1000)};
- nl.once('load',go);setTimeout(go,1200)}
+ b.once('load',go);setTimeout(go,1200)}
 function setSeason(s,showBar){season=s;setLook(s);document.body.setAttribute('data-season',s||'');
  document.querySelectorAll('.chip.sea').forEach(function(c){var on=c.dataset.season===s;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)});
  var bar=$('seabar');if(!s||!showBar){bar.hidden=true;return}var x=t('season')[s];
