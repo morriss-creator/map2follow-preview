@@ -355,3 +355,52 @@ body[data-season=winter] #map{background:#2c3d36}
 #map,body[data-season] #map,body[data-season=winter] #map{background:#3c5046}
 body[data-season=summer] .fx .tint,body[data-season=spring] .fx .tint,body[data-season=fall] .fx .tint{background:none;opacity:0}
 .fx .vig{background:radial-gradient(ellipse 85% 80% at 50% 50%,transparent 65%,rgba(10,20,15,.14) 100%)}
+/* ===== round 8: attractions pop ===== */
+#map{--ps:.7}#map.zlo{--ps:.56}#map.zl{--ps:.82}#map.zhi{--ps:1}
+.dimov{opacity:1}
+/* medallion: white ring + category ring + soft shadow */
+.pin.med{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--accent),0 7px 14px rgba(0,16,20,.55)}
+.pin.med.area{box-shadow:0 0 0 3px #fff,0 0 0 6px #139aa0,0 7px 14px rgba(0,16,20,.55);width:66px;height:66px}
+.pinwrap>.pin{z-index:2}
+.pin.svc{background:linear-gradient(#7a5a3e,#5a3f28);border:2.5px solid #fff;box-shadow:0 0 0 2px rgba(255,194,61,.9),0 4px 9px rgba(0,16,20,.5)}
+.pin.meet{border-color:#fff;box-shadow:0 0 0 2px #b987d6,0 4px 9px rgba(0,16,20,.5)}
+/* soft ground glow under the pin */
+.phalo{position:absolute;left:0;top:0;width:150px;height:150px;border-radius:50%;pointer-events:none;z-index:1;transform:translate(-50%,-50%) scale(var(--ps));background:radial-gradient(circle,rgba(255,110,70,.5) 0 30%,rgba(255,110,70,.18) 52%,transparent 70%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.phalo.area{background:radial-gradient(circle,rgba(40,200,205,.5) 0 30%,rgba(40,200,205,.18) 52%,transparent 70%);width:170px;height:170px}
+.phalo.svc,.phalo.meet{display:none}
+/* featured star */
+.pstar{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;z-index:4;pointer-events:none;background:linear-gradient(#ffd34d,#f5a30f);border:2px solid #fff;display:grid;place-items:center;box-shadow:0 2px 5px rgba(0,0,0,.45);transform:translate(-50%,-50%) translate(calc(var(--ps)*25px),calc(var(--ps)*-25px)) scale(calc(.7 + var(--ps)*.3));transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.pstar svg{width:13px;height:13px;fill:#5a3500}
+/* name chips with collision handling */
+.plab{position:absolute;left:0;top:0;z-index:3;white-space:nowrap;pointer-events:none;transform:translate(-50%,calc(var(--ps)*29px + 6px));opacity:0;visibility:hidden;transition:opacity .2s ease;font:700 12px/18px "Instrument Sans",sans-serif;letter-spacing:.01em;color:#fff;padding:1px 9px;border-radius:999px;background:linear-gradient(#0e3b42,#0a2a30);border:1.5px solid rgba(255,255,255,.85);box-shadow:0 3px 8px rgba(0,16,20,.5)}
+.plab.on{opacity:1;visibility:visible}
+.plab.area{background:linear-gradient(#ff7a50,#e2492a);border-color:#fff;font-size:12.5px}
+.plab.feat:not(.area){background:linear-gradient(#134a52,#0a2a30);border-color:#ffd34d}
+.plab.svc,.plab.meet{font-size:11px;background:linear-gradient(#7a5a3e,#5a3f28)}
+.plab.svc:empty,.plab:empty{display:none}
+#map.zlo .plab{font-size:11px;padding:0 7px}
+.pin.med.sel{box-shadow:0 0 0 3px #fff,0 0 0 7px #ffd34d,0 0 22px 8px rgba(255,211,77,.6)}
+.lbl.albl{display:none!important}
+@media (prefers-reduced-motion:reduce){.phalo,.pstar,.plab{transition:none!important}}
+#map.zlo .phalo{display:none}
+.phalo{opacity:.7}
+#map.zlo .pstar{display:none}
+#map:not(.zl) .phalo{display:none}
+/* ===== round 8b: original-map style ===== */
+.pinwrap>.tlab{position:absolute;left:0;top:0}
+.tlab{position:absolute;left:0;top:0;transform:translate(-50%,-50%) translateY(var(--dy,0px)) rotate(var(--r,0deg));text-align:center;white-space:nowrap;pointer-events:none;
+ font:800 calc(8px + var(--ps)*5px)/1.08 "Familjen Grotesk","Instrument Sans",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#fffbe8;
+ -webkit-text-stroke:3px rgba(12,44,30,.82);paint-order:stroke fill;text-shadow:0 1px 5px rgba(0,30,20,.7);opacity:0;transition:opacity .25s ease}
+.tlab.t1{font-size:calc(9.5px + var(--ps)*6px);letter-spacing:.09em}
+.tlab.t3{font-weight:700;color:#f2f1dc;-webkit-text-stroke-width:2.5px}
+.tlab.on{opacity:1}
+/* dark-green service badge clusters like Deanna's map */
+.pin.svc.cl{width:auto;height:auto;padding:3px;gap:3px;display:flex;border-radius:999px;background:#1b4430;border:2px solid #efe8c8;box-shadow:0 3px 8px rgba(0,20,10,.55)}
+.sb{width:20px;height:20px;border-radius:50%;background:#2d6a48;display:grid;place-items:center;flex:none}
+.sb svg{width:12px;height:12px;fill:#f4efd2}
+.sb.k-FirstAid{background:#d63a2d}
+.scl{position:absolute;left:0;top:0;z-index:3;display:flex;gap:2px;padding:2px;border-radius:999px;background:#1b4430;border:1.5px solid #efe8c8;box-shadow:0 2px 6px rgba(0,20,10,.5);pointer-events:none;transform:translate(calc(var(--ps)*30px),calc(var(--ps)*-2px)) scale(.9)}
+#map.zlo .scl{display:none}
+#map.zlo .pin.svc.cl{transform:translate(-50%,-50%) scale(.8)}
+.plab.area.nolab{display:none}
+.plab.area{background:linear-gradient(#134a52,#0a2a30)}
