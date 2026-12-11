@@ -48,30 +48,32 @@ function ds(p){return (lang==='es'&&p.es&&p.es.d)||p.d||[]}
 function sv(s){return lang==='es'?(D.svcES[s]||s):s}
 var HASIMG={entrance:1,gift:1,ridley:1,discovery:1,train1:1,walkabout:1,wings:1,rainforest:1,barnyard:1};
 function hasImg(p){return p.cat==='animal'||HASIMG[p.id]}
+var FIGM={"gorilla":[339,377,182,163],"condor":[549,352,249,188],"islandfox":[418,305,206,203],"meerkat":[240,416,135,270],"giraffe":[473,606,226,311],"lion":[441,441,215,246],"gibbon":[423,495,211,247],"amur":[421,354,259,162],"snow":[483,383,270,215],"alligator":[488,316,271,134],"cockatoo":[383,383,191,191],"kookaburra":[383,383,191,191],"kangaroo":[459,296,253,170],"wallaby":[342,274,123,153],"flamingo":[322,342,154,162],"redpanda":[372,476,160,263],"penguin":[375,445,187,222],"otter":[383,383,191,191],"eagle":[375,445,187,222],"tortoise":[383,383,191,191],"fennec":[383,383,191,191],"hornbill":[383,383,191,191],"axolotl":[391,233,200,130],"saki":[347,271,141,130],"toucan":[304,330,174,144],"frog":[281,267,51,116],"swan":[298,273,144,193]};
 function pinHtml(p){
- if(hasImg(p))return '<div class="pin med '+p.cat+'"><img src="img/poi/'+p.id+'.webp" alt="" loading="lazy" decoding="async"></div>';
+ if(p.cat==='animal'&&FIGM[p.id]){var g=FIGM[p.id];return '<div class="pin fig animal'+(FEAT[p.id]?' ft':'')+'" style="--fw:'+g[0]+';--fh:'+g[1]+';--ax:'+g[2]+';--ay:'+g[3]+'"><img src="img/fig/'+p.id+'.webp" alt="" decoding="async" draggable="false"></div>'}
  if(p.cat==='svc')return '<div class="pin svc cl">'+badges(p)+'</div>';
  if(p.cat==='meet')return '<div class="pin meet">'+ICON.meet+'</div>';
- return '<div class="pin area">'+ICON.area+'</div>'}
+ return '<div class="pin area dot'+(p.id==='entrance'?' keep':'')+'"></div>'}
 var FEAT={entrance:1,penguin:1,giraffe:1,lion:1,gorilla:1,condor:1,wings:1,redpanda:1};
 var TLAB={gift:1,ridley:1,discovery:1,train1:1,walkabout:1,wings:1,rainforest:1,barnyard:1},TL=[];
 function pScore(p){var f=FEAT[p.id]?3:0;return p.cat==='area'?4+f:p.cat==='animal'?1+f:p.cat==='svc'?.5:.4}
 function badges(p){return (p.svc||[]).filter(function(k){return SVCICON[k]}).map(function(k){return '<span class="sb k-'+k.replace(/\W/g,'')+'">'+SVCICON[k]+'</span>'}).join('')}
 function extras(p){var c=p.cat;
- return '<div class="phalo '+c+'"></div>'+(FEAT[p.id]?'<div class="pstar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7 5.9 21.1l1.4-6.8L2.2 9.6l6.9-.8z"/></svg></div>':'')+(c==='area'&&badges(p)?'<div class="scl">'+badges(p)+'</div>':'')+'<div class="plab '+c+(FEAT[p.id]?' feat':'')+'" data-id="'+p.id+'"></div>'}
+ return (c==='animal'||c==='area'?'':'<div class="phalo '+c+'"></div>')+(FEAT[p.id]&&c!=='animal'&&c!=='area'?'<div class="pstar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.7 5.9 21.1l1.4-6.8L2.2 9.6l6.9-.8z"/></svg></div>':'')+(c==='area'&&badges(p)?'<div class="scl">'+badges(p)+'</div>':'')+'<div class="plab '+c+(FEAT[p.id]?' feat':'')+(c==='animal'&&FIGM[p.id]?' fl'+(FEAT[p.id]?' ft':'')+'" style="--fh:'+FIGM[p.id][1]+';--ay:'+FIGM[p.id][3]:'')+'" data-id="'+p.id+'"></div>'}
 var labTO=0;
 function layoutLabels(){cancelAnimationFrame(labTO);labTO=requestAnimationFrame(doLabels)}
 function hit(a,b){return a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]}
 function doLabels(){if(!D)return;var z=map.getZoom(),sz=map.getSize(),ps=z<1.6?.56:z<2.6?.7:z<3.4?.82:1,R=29*ps+2,items=[],obst=[];
  D.places.forEach(function(p){var m=markers[p.id];if(!m||!m._icon)return;var on=map.hasLayer(layers[p.cat]);var pt=map.latLngToContainerPoint(m.getLatLng());
   var inv=pt.x>-60&&pt.x<sz.x+60&&pt.y>-60&&pt.y<sz.y+60;var big=p.cat==='animal'||p.cat==='area';
-  var hw=big?R:(p.cat==='svc'?(Math.max(1,(p.svc||[]).filter(function(k){return SVCICON[k]}).length)*12+6):15),hh=big?R:15;
-  if(on&&inv)obst.push([pt.x-hw,pt.y-hh,pt.x+hw,pt.y+hh,pt.x,pt.y,hw,hh]);
+  var hid_=(z<2.6&&(p.cat==='svc'||p.cat==='meet'||(p.cat==='area'&&p.id!=='entrance')))||(z<1.6&&p.cat==='animal'&&!FEAT[p.id]);var fe=m._icon.firstChild,fig=fe&&fe.classList.contains('fig');
+  var hw=fig?fe.offsetWidth*.42:p.cat==='area'?9:big?R:(p.cat==='svc'?(Math.max(1,(p.svc||[]).filter(function(k){return SVCICON[k]}).length)*12+6):15),hh=fig?fe.offsetHeight*.42:p.cat==='area'?9:big?R:15;
+  if(on&&inv&&!hid_)obst.push([pt.x-hw,pt.y-hh,pt.x+hw,pt.y+hh,pt.x,pt.y,hw,hh]);
   var el=m._icon.querySelector('.plab');if(!el)return;
   var sc=pScore(p),minz=p.cat==='animal'?(FEAT[p.id]?1.6:2.6):p.cat==='area'?(TLAB[p.id]?99:1):3.4;
   var txt=nm(p);if(el._t!==txt){el.textContent=txt;el._t=txt}
   if(sel&&m._icon.firstChild===sel){sc=99;minz=0}
-  items.push({el:el,x:pt.x,y:pt.y+hh+2,w:0,h:20,cx:1,sc:sc,on:on&&inv&&z>=minz})});
+  items.push({el:el,x:pt.x,y:pt.y+(fig?fe.offsetHeight-fe.offsetHeight*(FIGM[p.id][3]/FIGM[p.id][1])-4:hh+2),w:0,h:20,cx:1,sc:sc,on:on&&inv&&z>=minz})});
  TL.forEach(function(t){var tz=t.t===1?0:t.t===2?1.6:2.6;var pt=map.latLngToContainerPoint(t.m.getLatLng());
   items.push({el:t.el,x:pt.x,y:pt.y,w:0,h:0,cx:0,sc:t.t===1?7:t.t===2?3.2:1.2,on:z>=tz&&(cat==='all'||cat==='area')&&pt.x>-120&&pt.x<sz.x+120&&pt.y>-40&&pt.y<sz.y+40})});
  items.forEach(function(i){i.w=i.el.offsetWidth||60;if(!i.cx)i.h=i.el.offsetHeight||14});
