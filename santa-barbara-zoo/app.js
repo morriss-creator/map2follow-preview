@@ -392,7 +392,7 @@ function tiere(R){
  var rnd=function(a,b){return a+Math.random()*(b-a)},eio=function(u){return .5-.5*Math.cos(Math.PI*u)},cl=function(v,a,b){return v<a?a:v>b?b:v};
  D.places.forEach(function(p){var g=FIGM[p.id],c=SPC[p.id],m=markers[p.id],w=R[p.id];if(!g||!c||!m)return;
   var a={id:p.id,p:p,g:g,c:c,m:m,R:w,x:0,y:0,face:FACE[p.id]||1,st:'pause',t:0,t0:0,until:rnd(.5,4),wb:0,ph:Math.random()*10,
-   hx:p.xy[0]-g[2]+g[8],hy:p.xy[1]-g[3]+g[9],bodyH:Math.max(90,g[5]-60),stand:0,ruf:-9,nextEv:rnd(4,12)};
+   hx:p.xy[0]-g[2]+g[8],hy:p.xy[1]-g[3]+g[9],bodyH:Math.max(60,g[5]-60),stand:0,ruf:-9,nextEv:rnd(4,12)};
   if(w){var ok=cells(a,c.wat?2:(c.amph?0:1));if(c.g!=='perch'&&c.g!=='sentinel'&&c.g!=='badge'&&ok.length){var q=ok[Math.floor(Math.random()*ok.length)];a.x=q[0];a.y=q[1]}}
   if(c.wat)a.wb=1;else if(c.amph)a.wb=cellAt(a,a.x,a.y)===2?1:0;
   var lb=LIMB[p.id],fp=FIG3[p.id];if(lb&&fp&&!RM){a.c=c=Object.assign({},c);var legs=fp.filter(function(q){return q.r==='leg'});if(legs.length&&lb.A){var L=legs.reduce(function(s,q){return s+q.L},0)/legs.length;c.st=2*L*Math.sin(lb.A*Math.PI/180)/.6;if(lb.v)c.v=lb.v}a.lb=lb}
