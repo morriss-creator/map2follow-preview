@@ -455,7 +455,8 @@ function tiere(R){
   var ts=Math.pow(2,TZ-5),zlo=TZ<1.6,el=$('map');
   for(var i=0;i<TIERE.length;i++){var a=TIERE[i];if(!a.m._icon)continue;if(zlo&&!FEAT[a.id])continue;
    var X=a.hx+a.x,Y=a.hy+a.y;if(VB&&(X<VB[0]||X>VB[2]||Y<VB[1]||Y>VB[3]))continue;
-   var fs=Math.max(ts,FEAT[a.id]?.12:.085);step(a,dt);draw(a,pose(a),ts,fs)}
+   var fs=Math.max(ts,FEAT[a.id]?.12:.085);step(a,dt);var P=pose(a);draw(a,P,ts,fs);
+   if(a.m.isTooltipOpen&&a.m.isTooltipOpen()){var tt=a.m.getTooltip();if(tt&&tt._container){if(a.lab&&a.lab.classList.contains('on'))tt._container.style.opacity=0;else{tt._container.style.opacity='';tt.setLatLng(map.unproject([a.p.xy[0]+P.x,a.p.xy[1]+P.y],5))}}}}
   raf=requestAnimationFrame(frame)}
  var a_home=false;
  function go(){if(running||document.hidden)return;running=true;last=0;raf=requestAnimationFrame(frame)}
