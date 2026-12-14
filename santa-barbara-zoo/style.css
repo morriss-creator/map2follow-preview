@@ -419,3 +419,4 @@ body[data-season=summer] .fx .tint,body[data-season=spring] .fx .tint,body[data-
 .plab.fl{transform:translate(-50%,calc((var(--fh) - var(--ay))*var(--fs)*1px - 6px))}
 .pin.area.dot~.plab{transform:translate(-50%,14px)}
 #map:not(.zl) .pin.area.dot:not(.keep)~.scl{display:none}
+#map:not(.zl) .post{opacity:0;pointer-events:none}.post{transition:opacity .3s ease}
