@@ -420,3 +420,19 @@ body[data-season=summer] .fx .tint,body[data-season=spring] .fx .tint,body[data-
 .pin.area.dot~.plab{transform:translate(-50%,14px)}
 #map:not(.zl) .pin.area.dot:not(.keep)~.scl{display:none}
 #map:not(.zl) .post{opacity:0;pointer-events:none}.post{transition:opacity .3s ease}
+/* r11: wandering animals */
+.pinwrap>.pin.fig{pointer-events:none}
+.pin.fig .fw{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform;pointer-events:none}
+.pin.fig .fb{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform;pointer-events:none}
+.pin.fig .fb img{width:100%;height:100%;display:block;pointer-events:auto;-webkit-user-drag:none;user-select:none;cursor:pointer}
+.pin.fig .fsh{position:absolute;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(20,30,15,.42),rgba(20,30,15,.34) 40%,rgba(20,30,15,.12) 75%,rgba(20,30,15,0));transform-origin:50% 50%}
+.pin.fig .frp{position:absolute;pointer-events:none;opacity:0;transition:opacity .6s ease}
+.pin.fig .frp i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(235,250,255,.7);box-shadow:0 0 3px rgba(255,255,255,.35);animation:frp 2.6s ease-out infinite;opacity:0}
+.pin.fig .frp i+i{animation-delay:1.3s}
+@keyframes frp{0%{transform:scale(.55);opacity:.8}100%{transform:scale(1.25);opacity:0}}
+.pinwrap>.pin.fig:hover .fb img{filter:drop-shadow(0 0 3px #fff) brightness(1.05)}
+.pinwrap>.pin.fig.sel .fb img{filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 7px #ffd34d) drop-shadow(0 0 12px rgba(255,211,77,.8))}
+.plab.fl{transform:translate(calc(-50% + var(--mx,0px)),calc((var(--fh) - var(--ay))*var(--fs)*1px - 6px + var(--my,0px)))}
+@media (prefers-reduced-motion:reduce){.pin.fig .frp i{animation:none}}
+.pin.fig .fb.uw{opacity:.8;filter:saturate(.75) brightness(.96)}
+.pin.fig .fb::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,46px);height:max(100%,46px);transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;border-radius:50%}
