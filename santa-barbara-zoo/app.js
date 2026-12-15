@@ -283,12 +283,11 @@ function clearRouteOnly(){DEST=null;if(routeLayer){map.removeLayer(routeLayer);r
 function clearRoute(){clearRouteOnly();$('destsel').value='';if(picking)stopPick();$('routebar').hidden=!DESK;if(DESK)computeNear();$('routebtn').classList.remove('on');$('routebtn').setAttribute('aria-pressed',false)}
 function startXY(){return START.mode==='pin'?START.xy:byId[START.id].xy}
 function cellOf(xy){return [Math.max(0,Math.min(grid.w-1,Math.round(xy[0]/CELL-.5))),Math.max(0,Math.min(grid.h-1,Math.round(xy[1]/CELL-.5)))]}
-function isPath(v){return (v>=100?v-100:v)>=10}
- function snap(c){var w=grid.w,h=grid.h,a=grid.a,best=null,bd=1e9;if(isPath(a[c[1]*w+c[0]]))return c;
- for(var r=1;r<=70;r++){for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;var x=c[0]+dx,y=c[1]+dy;if(x<0||y<0||x>=w||y>=h)continue;var v=a[y*w+x];if(isPath(v)){var dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=[x,y]}}}if(best&&r>Math.sqrt(bd)+1)break}
+function snap(c){var w=grid.w,h=grid.h,a=grid.a,best=null,bd=1e9;if(a[c[1]*w+c[0]]>=10&&a[c[1]*w+c[0]]!==100)return c;
+ for(var r=1;r<=70;r++){for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;var x=c[0]+dx,y=c[1]+dy;if(x<0||y<0||x>=w||y>=h)continue;var v=a[y*w+x];if(v>=10&&!(v>=100&&v<110)){var dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=[x,y]}}}if(best&&r>Math.sqrt(bd)+1)break}
  return best}
-function cost(code,avoid){if(code===0)return 1e5;var steep=code>=100,b=steep?code-100:code,c;
- if(b>=10)c=1;else c=1e5;if(steep&&avoid)c+=400;return c}
+function cost(code,avoid){if(code===0)return 150;var steep=code>=100,b=steep?code-100:code,c;
+ if(b===1)c=18;else if(b===2)c=40;else{var dd=b-10;c=1+2.5*Math.max(0,1-Math.min(dd,10)/10)}if(steep&&avoid)c+=400;return c}
 function Heap(){this.k=[];this.v=[]}
 Heap.prototype.push=function(key,val){var k=this.k,v=this.v,i=k.length;k.push(key);v.push(val);while(i>0){var p=(i-1)>>1;if(v[p]<=v[i])break;var tk=k[p];k[p]=k[i];k[i]=tk;var tv=v[p];v[p]=v[i];v[i]=tv;i=p}};
 Heap.prototype.pop=function(){var k=this.k,v=this.v,top=k[0],lk=k.pop(),lv=v.pop();if(k.length){k[0]=lk;v[0]=lv;var i=0,n=k.length;for(;;){var l=2*i+1,r=l+1,m=i;if(l<n&&v[l]<v[m])m=l;if(r<n&&v[r]<v[m])m=r;if(m===i)break;var tk=k[m];k[m]=k[i];k[i]=tk;var tv=v[m];v[m]=v[i];v[i]=tv;i=m}}return top};
