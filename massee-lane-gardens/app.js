@@ -10,7 +10,7 @@ var ICON={f:'<circle cx="12" cy="12" r="3"/><path d="M12 4c2 2 2 3.5 0 5-2-1.5-2
  P:'<path d="M8 20V4h5a4 4 0 0 1 0 8H8"/>',wc:'<path d="M3 6l2 12 2-8 2 8 2-12M21 8a3 3 0 1 0 0 8"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'};
 function svg(k){return '<svg viewBox="0 0 24 24">'+(ICON[k]||ICON.f)+'</svg>'}
 var CATS=[['all','All'],['garden','Gardens'],['bld','Buildings'],['svc','Visitor services'],['demo','Demo']];
-var SEA={winter:'<b>Winter · camellia season.</b> Camellias bloom from September into spring, peaking in February and March. Tea olive and winter daphne (Jan–Mar) add fragrance.',
+var SEA={winter:'<b>Winter · camellia season.</b> Camellias bloom from September into spring, peaking in February and March. Tea olive and winter daphne (Jan–Mar) add fragrance. Snow is rare in Fort Valley; the map shows a snowy winter day as an illustration.',
  spring:'<b>Spring.</b> Camellias continue through March into April, followed by native and exotic azaleas and Lady Banks roses. Hydrangeas and Satsuki azaleas in May.',
  summer:'<b>Summer.</b> Hydrangeas from May into June and beyond, roses in the Scheibert Rose Garden, daylilies and native plants.',
  fall:'<b>Fall.</b> The first camellias open in September. Tea olive scents the garden through fall and winter; chrysanthemums add color.'};
@@ -119,7 +119,7 @@ function fx(){if(RM)return;var c=document.createElement('canvas');c.className='f
  var last=0,run=true;document.addEventListener('visibilitychange',function(){if(!document.hidden&&!run){run=true;requestAnimationFrame(f)}});
  function f(ts){if(document.hidden){run=false;return}var dt=Math.min(.1,(ts-(last||ts))/1000);last=ts;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
   var z=map.getZoom(),sc=Math.pow(2,z-4);
-  if(z>=2){A.forEach(function(a){if(a.k==='fly'&&!(season==='spring'||season==='summer'))return;
+  if(z>=2){A.forEach(function(a){if(a.k==='fly'&&!(season==='spring'||season==='summer'))return;if(season==='winter'&&(a.k==='koi'||a.k==='duck'))return;
    var dx=a.t[0]-a.x,dy=a.t[1]-a.y,d=Math.hypot(dx,dy);if(d<6){a.t=rnd(a.pl)}var th=Math.atan2(dy,dx),dh=((th-a.h+9.42)%6.28)-3.14;a.h+=dh*Math.min(1,dt*1.6);
    var nx=a.x+Math.cos(a.h)*a.sp*dt,ny=a.y+Math.sin(a.h)*a.sp*dt;if(a.k==='fly'||inPoly(a.pl,nx,ny)){a.x=nx;a.y=ny}else{a.t=rnd(a.pl)}a.ph+=dt*(a.k==='koi'?7:a.k==='fly'?18:3);
    var pt=map.latLngToContainerPoint(map.unproject([a.x,a.y],4));if(pt.x<-20||pt.y<-20||pt.x>W+20||pt.y>H+20)return;

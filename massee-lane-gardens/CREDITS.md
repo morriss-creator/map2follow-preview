@@ -1,7 +1,7 @@
 # Credits and licences: Massee Lane Gardens preview (Map2follow)
 
 ## Map artwork (tiles/)
-Illustrated by Map2follow for this preview (December 2026), in two steps. First our own scripts drew a layout render of the garden (lawns, trees, camellias, beds, paths, water, roofs). Then that render was refined into the realistic bird's-eye illustration with the Grok Imagine image model, section by section, and assembled and retouched by Map2follow. The surroundings (fields, roads) are drawn by our scripts. No third-party artwork or photos are included in the map. The map is an artistic interpretation: plants, flowers per season and small details are illustrative, not an exact inventory of the garden.
+Illustrated by Map2follow for this preview (December 2026), in two steps. First our own scripts drew a layout render of the garden (lawns, trees, camellias, beds, paths, water, roofs). Then that render was refined into the realistic bird's-eye illustration with the Grok Imagine image model, section by section, and assembled and retouched by Map2follow. The surroundings (fields, roads) are drawn by our scripts. No third-party artwork or photos are included in the map. The map is an artistic interpretation: plants, flowers per season and small details are illustrative, not an exact inventory of the garden. The snowy winter view is an illustration; snow is rare in Fort Valley, Georgia.
 
 Layout references (traced by hand, not copied into the map):
 - Aerial imagery: Esri World Imagery (used only as a drawing reference; no imagery pixels are in the map).
