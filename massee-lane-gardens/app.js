@@ -78,7 +78,7 @@ function buildGraph(){var idx={};function node(x,y){var k=key(x,y);if(idx[k]==nu
  lines.forEach(function(l,li){for(var i=0;i<l.length-1;i++){link(l[i],l[i+1]);SEG.push([l[i],l[i+1],li,i])}});
  // connect loose ends to the nearest point on other lines (junctions)
  lines.forEach(function(l,li){[[l[0],0],[l[l.length-1],l.length-2]].forEach(function(nn){var n=nn[0],best=null;SEG.forEach(function(s,si){if(s[0]===n||s[1]===n)return;if(s[2]===li&&Math.abs(s[3]-nn[1])<12)return;var pr=proj(N[n],N[s[0]],N[s[1]]);if(pr.d<75&&(!best||pr.d<best.d))best={d:pr.d,s:s,p:pr}});
-  if(best&&best.d>0.5){var m=N.length;N.push([best.p.x,best.p.y]);E.push([]);link(best.s[0],m);link(m,best.s[1]);link(n,m)}})})}
+  if(best){var m=N.length;N.push([best.p.x,best.p.y]);E.push([]);link(best.s[0],m);link(m,best.s[1]);link(n,m)}})})}
 function proj(p,a,b){var dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L)),x=a[0]+dx*t,y=a[1]+dy*t;return {x:x,y:y,t:t,d:Math.hypot(p[0]-x,p[1]-y)}}
 function nearest(p){var best=null;for(var a=0;a<N.length;a++)for(var j=0;j<E[a].length;j++){var b=E[a][j][0];if(b<a)continue;var pr=proj(p,N[a],N[b]);if(!best||pr.d<best.d)best={d:pr.d,a:a,b:b,p:pr}}return best}
 function dijkstra(s,t){var n=N.length+2,dist=new Float64Array(n).fill(1e18),prev=new Int32Array(n).fill(-1),done=new Uint8Array(n);
