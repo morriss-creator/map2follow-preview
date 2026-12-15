@@ -283,11 +283,14 @@ function clearRouteOnly(){DEST=null;if(routeLayer){map.removeLayer(routeLayer);r
 function clearRoute(){clearRouteOnly();$('destsel').value='';if(picking)stopPick();$('routebar').hidden=!DESK;if(DESK)computeNear();$('routebtn').classList.remove('on');$('routebtn').setAttribute('aria-pressed',false)}
 function startXY(){return START.mode==='pin'?START.xy:byId[START.id].xy}
 function cellOf(xy){return [Math.max(0,Math.min(grid.w-1,Math.round(xy[0]/CELL-.5))),Math.max(0,Math.min(grid.h-1,Math.round(xy[1]/CELL-.5)))]}
-function snap(c){var w=grid.w,h=grid.h,a=grid.a,best=null,bd=1e9;if(a[c[1]*w+c[0]]>=10&&a[c[1]*w+c[0]]!==100)return c;
- for(var r=1;r<=70;r++){for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;var x=c[0]+dx,y=c[1]+dy;if(x<0||y<0||x>=w||y>=h)continue;var v=a[y*w+x];if(v>=10&&!(v>=100&&v<110)){var dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=[x,y]}}}if(best&&r>Math.sqrt(bd)+1)break}
+var ANCH={"5769,968": [611, 127], "3092,896": [307, 81]};
+function snapP(xy){var a=ANCH[xy[0]+','+xy[1]];return a||snap(cellOf(xy))}
+function isPath(v){return (v>=100?v-100:v)>=10}
+ function snap(c){var w=grid.w,h=grid.h,a=grid.a,best=null,bd=1e9;if(isPath(a[c[1]*w+c[0]]))return c;
+ for(var r=1;r<=70;r++){for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue;var x=c[0]+dx,y=c[1]+dy;if(x<0||y<0||x>=w||y>=h)continue;var v=a[y*w+x];if(isPath(v)){var dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=[x,y]}}}if(best&&r>Math.sqrt(bd)+1)break}
  return best}
-function cost(code,avoid){if(code===0)return 150;var steep=code>=100,b=steep?code-100:code,c;
- if(b===1)c=18;else if(b===2)c=40;else{var dd=b-10;c=1+2.5*Math.max(0,1-Math.min(dd,10)/10)}if(steep&&avoid)c+=400;return c}
+function cost(code,avoid){if(code===0)return 1e5;var steep=code>=100,b=steep?code-100:code,c;
+ if(b>=10)c=1;else c=1e5;if(steep&&avoid)c+=400;return c}
 function Heap(){this.k=[];this.v=[]}
 Heap.prototype.push=function(key,val){var k=this.k,v=this.v,i=k.length;k.push(key);v.push(val);while(i>0){var p=(i-1)>>1;if(v[p]<=v[i])break;var tk=k[p];k[p]=k[i];k[i]=tk;var tv=v[p];v[p]=v[i];v[i]=tv;i=p}};
 Heap.prototype.pop=function(){var k=this.k,v=this.v,top=k[0],lk=k.pop(),lv=v.pop();if(k.length){k[0]=lk;v[0]=lv;var i=0,n=k.length;for(;;){var l=2*i+1,r=l+1,m=i;if(l<n&&v[l]<v[m])m=l;if(r<n&&v[r]<v[m])m=r;if(m===i)break;var tk=k[m];k[m]=k[i];k[i]=tk;var tv=v[m];v[m]=v[i];v[i]=tv;i=m}}return top};
@@ -300,7 +303,7 @@ function search(s,t_,avoid){var w=grid.w,h=grid.h,a=grid.a,n=w*h,g=new Float32Ar
 function astar(s,t_,avoid){var r=search(s,t_,avoid),w=r.w,ti=t_[1]*w+t_[0],si=s[1]*w+s[0];if(r.from[ti]<0&&si!==ti)return null;var p=[],k=ti;while(k!==-1){p.push([k%w,(k/w)|0]);k=r.from[k]}p.reverse();return p}
 function smooth(pts,it){for(var q=0;q<it;q++){var o=[pts[0]];for(var i=0;i<pts.length-1;i++){var a=pts[i],b=pts[i+1];o.push([.75*a[0]+.25*b[0],.75*a[1]+.25*b[1]],[.25*a[0]+.75*b[0],.25*a[1]+.75*b[1]])}o.push(pts[pts.length-1]);pts=o}return pts}
 function avg(pts,k){var o=[];for(var i=0;i<pts.length;i++){var sx=0,sy=0,c=0;for(var j=Math.max(0,i-k);j<=Math.min(pts.length-1,i+k);j++){sx+=pts[j][0];sy+=pts[j][1];c++}o.push([sx/c,sy/c])}o[0]=pts[0];o[o.length-1]=pts[pts.length-1];return o}
-function leg(sxy,dxy,avoid){var sc=snap(cellOf(sxy)),tc=snap(cellOf(dxy));if(!sc||!tc)return {err:'nopath'};var p=astar(sc,tc,avoid);if(!p)return {err:'noroute'};
+function leg(sxy,dxy,avoid){var sc=snapP(sxy),tc=snapP(dxy);if(!sc||!tc)return {err:'nopath'};var p=astar(sc,tc,avoid);if(!p)return {err:'noroute'};
  var steep=p.some(function(c){var v=grid.a[c[1]*grid.w+c[0]];return v>=100});var pts=p.map(function(c){return [(c[0]+.5)*CELL,(c[1]+.5)*CELL]});return {pts:smooth(avg(pts,3),2),steep:steep}}
 function ll(q){return map.unproject(q,5)}
 function drawLine(g,pts){var line=pts.map(ll);
@@ -330,9 +333,9 @@ function drawRoute(){if(routeLayer){map.removeLayer(routeLayer);routeLayer=null}
  history.replaceState(null,'','#route='+(START.mode==='place'?START.id:'entrance')+','+DEST+(lang==='es'?'&lang=es':''));
 }
 function computeNear(){var box=$('near');if($('routebar').hidden){return}
- var sc=snap(cellOf(startXY()));if(!sc){box.hidden=true;return}
+ var sc=snapP(startXY());if(!sc){box.hidden=true;return}
  var r=search(sc,null,$('avoid').checked),best={};
- D.places.forEach(function(p){(p.svc||[]).forEach(function(s){if(!t('nearCats')[s])return;var c=snap(cellOf(p.xy));if(!c)return;var v=r.g[c[1]*r.w+c[0]];if(!best[s]||v<best[s].v)best[s]={v:v,p:p}})});
+ D.places.forEach(function(p){(p.svc||[]).forEach(function(s){if(!t('nearCats')[s])return;var c=snapP(p.xy);if(!c)return;var v=r.g[c[1]*r.w+c[0]];if(!best[s]||v<best[s].v)best[s]={v:v,p:p}})});
  var keys=Object.keys(t('nearCats')).filter(function(k){return best[k]});
  box.innerHTML='<p>'+t('nearT')+'</p>'+keys.map(function(k){var p=best[k].p;return '<div class="nrow"><span class="pin svc sm">'+(SVCICON[k]||'')+'</span><span><b>'+esc(t('nearCats')[k])+'</b> · '+esc(nm(p))+'</span><button class="mini" data-r="'+p.id+'">'+t('go')+'</button></div>'}).join('');
  box.hidden=false;box.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){routeTo(b.dataset.r)}})}
